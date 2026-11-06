@@ -1,0 +1,18 @@
+[project]
+name = "sg-rooftop-solar-assessment"
+version = "0.1.0"
+description = "Screening-level rooftop PV assessment for Singapore public transport roofs (personal project)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+markers = [
+    "golden: compares against committed results/README (catches any change, not only wrong ones)",
+]
+addopts = "-q"
+filterwarnings = [
+    # raised inside pvlib 0.16.1 under pandas 3.x; not from this project's code
+    "ignore:DatetimeIndex.dayofyear is deprecated:Warning",
+]

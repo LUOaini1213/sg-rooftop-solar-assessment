@@ -1,0 +1,5 @@
+# Keep line endings stable so SHA-256 checks and the README rebuild test are platform-independent.
+* text=auto eol=lf
+*.gz binary
+# Data files are hashed byte-for-byte: never convert them.
+data/** -text

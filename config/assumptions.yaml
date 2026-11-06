@@ -1,0 +1,230 @@
+# sg-rooftop-solar-assessment: the single source of every modelling assumption.
+#
+# Source tags in comments refer to entries in docs/sources.md:
+#   [A]          the author's screening assumption (not taken from a source)
+#   [SERIS-2020] SERIS, "Update of the Solar Photovoltaic (PV) Roadmap for Singapore", March 2020
+#   [EMA-SES-2026] EMA, Singapore Energy Statistics 2026, Chapter 2, Emission Factors
+#   [PVWATTS]    PVWatts v5 default losses as implemented in pvlib.pvsystem.pvwatts_losses
+#   [SAPM]       Sandia Array Performance Model temperature parameters shipped with pvlib
+#   [PVGIS]      JRC PVGIS 5.3 web API
+#   [OSM]        OpenStreetMap via the Overpass API
+#
+# Changing a value here and re-running `python scripts/run_assessment.py`
+# regenerates every results file and the README.
+
+project:
+  python: "3.11"
+  retrieval_date: "2026-11-06"   # date all external data and sources were retrieved
+
+# ---------------------------------------------------------------------------
+# Sites: building footprints taken from OpenStreetMap [OSM]. `osm_way` is the
+# building outline used as the roof; `osm_context_way` (if any) is the named
+# depot area that contains the building and was used only to identify it.
+# kind selects the utilisation factor below.
+# ---------------------------------------------------------------------------
+sites:
+  - id: bulim_depot
+    label: Bulim Bus Depot (main building)
+    kind: depot
+    osm_way: 382373213
+    osm_context_way: 223929524
+  - id: ulu_pandan_depot
+    label: Ulu Pandan Bus Depot (main building)
+    kind: depot
+    osm_way: 624726533
+    osm_context_way: 382375428
+  - id: seletar_depot
+    label: Seletar Bus Depot (main building)
+    kind: depot
+    osm_way: 723349898
+    osm_context_way: 382376758
+  - id: soon_lee_depot
+    label: Soon Lee Bus Depot
+    kind: depot
+    osm_way: 173767857
+    osm_context_way: null
+  - id: bedok_north_depot
+    label: Bedok North Bus Depot (main building)
+    kind: depot
+    osm_way: 174281662
+    osm_context_way: 174281640
+  - id: tampines_north_int
+    label: Tampines North Bus Interchange
+    kind: interchange
+    osm_way: 1103346201
+    osm_context_way: null
+  - id: yio_chu_kang_int
+    label: Yio Chu Kang Bus Interchange
+    kind: interchange
+    osm_way: 1004638432
+    osm_context_way: null
+  - id: punggol_int
+    label: Punggol Bus Interchange
+    kind: interchange
+    osm_way: 159136483
+    osm_context_way: null
+
+# ---------------------------------------------------------------------------
+# Roof geometry -> usable area
+#   usable = sum(parts of (footprint shrunk by setback) >= min area) * utilisation
+# ---------------------------------------------------------------------------
+geometry:
+  projected_crs: "EPSG:3414"        # SVY21 / Singapore TM, metres
+  edge_setback_m: 1.5               # [A] clear strip kept along every roof edge
+  min_continuous_area_m2: 130       # [SERIS-2020] p.19, filtering criterion (c)
+  utilisation_factor:
+    depot: 0.6                      # [SERIS-2020] Table 5.1, building type "Industrial"
+    interchange: 0.3                # [SERIS-2020] Table 5.1, building type "Others"
+
+# ---------------------------------------------------------------------------
+# Module and system
+# ---------------------------------------------------------------------------
+module:
+  efficiency_stc: 0.215             # [A] mono-crystalline module efficiency at STC
+  gamma_pdc_per_c: -0.0035          # [A] within the -0.26 to -0.41 %/K range of [SERIS-2020] Table 5.5
+  slant_length_m: 2.28              # [A] one module in portrait per row
+  row_centre_height_m: 0.6          # [A] height of row centre above the roof surface
+  temperature_model: open_rack_glass_polymer   # [SAPM] rack-mounted, glass/polymer module
+  iam_model: physical               # pvlib.iam.physical (Fresnel/Snell) for beam; Marion integration for diffuse
+
+system:
+  dc_ac_ratio: 1.2                  # [A] DC nameplate / inverter AC rating
+  eta_inv_nom: 0.96                 # [PVWATTS] pvlib.inverter.pvwatts default nominal efficiency
+  roof_albedo: 0.2                  # [A]
+  sky_model: haydavies              # transposition model (pvlib)
+
+# Fixed-percentage losses applied on the DC side, in this order.
+# PVWatts v5 defaults [PVWATTS]; PVWatts' generic 3 % "shading" is replaced by the
+# explicit row-to-row model, and its 3 % "availability" is not modelled (see README).
+losses:
+  soiling: 0.02
+  mismatch: 0.02
+  dc_wiring: 0.02
+  connections: 0.005
+  lid: 0.015
+  nameplate: 0.01
+
+# ---------------------------------------------------------------------------
+# Array layouts on a flat roof (rows run east-west, modules face south)
+# ---------------------------------------------------------------------------
+layouts:
+  low_tilt:
+    tilt_deg: 10                    # [A]
+    azimuth_deg: 180                # pvlib convention, 180 = south
+  tilted:
+    tilt_deg: 20                    # [A]
+    azimuth_deg: 180
+
+# Row pitch rule: no direct-beam row shading between the design hour angles on
+# the design declination (December solstice, sun furthest south of Singapore).
+row_spacing:
+  design_declination_deg: -23.44    # December solstice
+  design_hour_angle_deg: 60         # [A] i.e. 08:00-16:00 apparent solar time
+  max_gcr: 0.85                     # [A] cap that keeps maintenance walkways
+
+# ---------------------------------------------------------------------------
+# Weather / irradiance [PVGIS]
+# ---------------------------------------------------------------------------
+pvgis:
+  api_base: "https://re.jrc.ec.europa.eu/api/v5_3"
+  raddatabase: "PVGIS-ERA5"
+  usehorizon: 1
+  pvcalc:                           # cross-check settings (same tilt as low_tilt layout)
+    layout: low_tilt
+    mountingplace: free
+    pvtechchoice: crystSi
+    # PVGIS aspect convention: 0 = south. The PVGIS `loss` parameter is derived
+    # from the losses above plus (1 - eta_inv_nom); see sgsolar.crosscheck.
+
+# ---------------------------------------------------------------------------
+# Carbon [EMA-SES-2026]
+# ---------------------------------------------------------------------------
+carbon:
+  ses_edition: 2026
+  factor_year: 2025
+  grid_emission_factor_kg_per_kwh: 0.404   # Grid Emission Factor (GEF), 2025
+  build_margin_kg_per_kwh: 0.389           # Build Margin emission factor, 2025
+
+# ---------------------------------------------------------------------------
+# Published Singapore reference figures used for the cross-check [SERIS-2020]
+# ---------------------------------------------------------------------------
+reference:
+  seris_2020:
+    long_term_ghi_kwh_m2: 1644      # Table 5.6 caption / Table B.1 (P50, NEA Changi data)
+    pr_bas_2020: 0.79               # Table 5.6, BAS scenario, 2020
+    yield_bas_2020_kwh_kwp: 1300    # Table 5.6, 1.30 MWh/(kWp*yr)
+    pr_acc_2020: 0.82               # Table 5.6, ACC scenario, 2020
+    yield_acc_2020_kwh_kwp: 1350    # Table 5.6, 1.35 MWh/(kWp*yr)
+    temperature_pr_loss: 0.07       # p.36, "largest PR loss (~7%)"
+    solarnova_min_pr: 0.75          # p.36
+
+# ---------------------------------------------------------------------------
+# Economics: ILLUSTRATIVE ONLY. Prices marked [A] are placeholders, not quotes.
+# ---------------------------------------------------------------------------
+economics:
+  capex_sgd_per_kwp: 1000                 # [A] illustrative placeholder
+  electricity_value_sgd_per_kwh: 0.20     # [A] illustrative placeholder, not a tariff
+  om_fraction_of_capex: 0.01              # [SERIS-2020] Table B.1, large rooftop
+  insurance_fraction_of_capex: 0.005      # [SERIS-2020] Table B.1, mid-point of 0.4-0.6 %
+  opex_inflation: 0.017                   # [SERIS-2020] Table B.1
+  discount_rate: 0.05                     # [SERIS-2020] p.39, WACC 5 % case
+  lifetime_years: 25                      # [SERIS-2020] Table B.1
+  degradation_per_year: 0.008             # [SERIS-2020] Table B.1, rooftop
+  seris_lcoe_2019_large_rooftop_sgd_per_kwh: 0.0757   # [SERIS-2020] Table B.3, WACC 5 %
+  seris_pr_start: 0.78                    # [SERIS-2020] Table B.1, starting PR
+
+# ---------------------------------------------------------------------------
+# One-at-a-time sensitivity (tornado), evaluated on the low_tilt layout
+# ---------------------------------------------------------------------------
+sensitivity:
+  layout: low_tilt
+  cases:
+    tilt_deg: [5, 15]
+    module_efficiency: [0.195, 0.23]
+    soiling: [0.01, 0.05]
+    utilisation_scale: [0.75, 1.25]
+
+# ---------------------------------------------------------------------------
+# Where each external constant / assumption comes from (rendered into the
+# README assumptions table; tests check every key exists above and every
+# non-[A] tag is described in docs/sources.md).
+# ---------------------------------------------------------------------------
+assumption_sources:
+  geometry.edge_setback_m: "[A]"
+  geometry.min_continuous_area_m2: "[SERIS-2020] p.19, criterion (c)"
+  geometry.utilisation_factor.depot: "[SERIS-2020] Table 5.1, Industrial"
+  geometry.utilisation_factor.interchange: "[SERIS-2020] Table 5.1, Others"
+  module.efficiency_stc: "[A]"
+  module.gamma_pdc_per_c: "[A], inside [SERIS-2020] Table 5.5 range"
+  module.slant_length_m: "[A]"
+  module.row_centre_height_m: "[A]"
+  module.temperature_model: "[SAPM] parameters in pvlib"
+  system.dc_ac_ratio: "[A]"
+  system.eta_inv_nom: "[PVWATTS] pvlib default"
+  system.roof_albedo: "[A]"
+  losses.soiling: "[PVWATTS] default"
+  losses.mismatch: "[PVWATTS] default"
+  losses.dc_wiring: "[PVWATTS] default (wiring)"
+  losses.connections: "[PVWATTS] default"
+  losses.lid: "[PVWATTS] default"
+  losses.nameplate: "[PVWATTS] default"
+  layouts.low_tilt.tilt_deg: "[A]"
+  layouts.tilted.tilt_deg: "[A]"
+  row_spacing.design_hour_angle_deg: "[A]"
+  row_spacing.max_gcr: "[A]"
+  carbon.grid_emission_factor_kg_per_kwh: "[EMA-SES-2026] GEF"
+  carbon.build_margin_kg_per_kwh: "[EMA-SES-2026] BM"
+  economics.capex_sgd_per_kwp: "[A] illustrative placeholder"
+  economics.electricity_value_sgd_per_kwh: "[A] illustrative placeholder"
+  economics.om_fraction_of_capex: "[SERIS-2020] Table B.1"
+  economics.insurance_fraction_of_capex: "[SERIS-2020] Table B.1"
+  economics.opex_inflation: "[SERIS-2020] Table B.1"
+  economics.discount_rate: "[SERIS-2020] p.39"
+  economics.lifetime_years: "[SERIS-2020] Table B.1"
+  economics.degradation_per_year: "[SERIS-2020] Table B.1"
+
+# Attribution lines required by the data licences (rendered into the README).
+attribution:
+  osm: "© OpenStreetMap contributors"
+  pvgis: "PVGIS © European Communities, 2001-2026"
+  copernicus: "Contains modified Copernicus Climate Change Service information [2026] (ERA5, via PVGIS). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."

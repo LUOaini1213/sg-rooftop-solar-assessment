@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# raw API responses are not committed (only derived files + their SHA-256)
+data/raw/
+# scratch output of the mutation test runner
+.mutation_tmp/
