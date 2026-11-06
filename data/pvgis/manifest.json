@@ -1,0 +1,671 @@
+{
+ "api_base": "https://re.jrc.ec.europa.eu/api/v5_3",
+ "pvcalc_loss_pct": 12.33,
+ "credit": "PVGIS \u00a9 European Communities, 2001-2026",
+ "sites": {
+  "bulim_depot": {
+   "lat": 1.3604,
+   "lon": 103.706,
+   "retrieved_utc": "2026-11-06T09:25:08+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.3604&lon=103.706&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.3604,
+     "longitude": 103.706,
+     "elevation": 16.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2011
+     },
+     {
+      "month": 2,
+      "year": 2023
+     },
+     {
+      "month": 3,
+      "year": 2012
+     },
+     {
+      "month": 4,
+      "year": 2021
+     },
+     {
+      "month": 5,
+      "year": 2019
+     },
+     {
+      "month": 6,
+      "year": 2009
+     },
+     {
+      "month": 7,
+      "year": 2011
+     },
+     {
+      "month": 8,
+      "year": 2007
+     },
+     {
+      "month": 9,
+      "year": 2016
+     },
+     {
+      "month": 10,
+      "year": 2014
+     },
+     {
+      "month": 11,
+      "year": 2021
+     },
+     {
+      "month": 12,
+      "year": 2022
+     }
+    ],
+    "raw_sha256": "f1d3234b0b3d0c0c86ef41b7a98bd21a2a09540f9cf8ab561d235c8a01c5822f",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_bulim_depot.csv.gz",
+    "derived_sha256": "2bb2c01dbc0927c330caefb4e88db90a5afa9a48478767998136d2bb661a2a86",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.3604&lon=103.706&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_bulim_depot.json",
+    "raw_sha256": "2e452e2736dc320e8367404606189519f9e3c49e9d127f4c1180501d03869be9",
+    "raw_committed": true
+   }
+  },
+  "ulu_pandan_depot": {
+   "lat": 1.3264,
+   "lon": 103.7532,
+   "retrieved_utc": "2026-11-06T09:25:17+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.3264&lon=103.7532&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.3264,
+     "longitude": 103.7532,
+     "elevation": 11.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2006
+     },
+     {
+      "month": 2,
+      "year": 2012
+     },
+     {
+      "month": 3,
+      "year": 2012
+     },
+     {
+      "month": 4,
+      "year": 2019
+     },
+     {
+      "month": 5,
+      "year": 2019
+     },
+     {
+      "month": 6,
+      "year": 2009
+     },
+     {
+      "month": 7,
+      "year": 2017
+     },
+     {
+      "month": 8,
+      "year": 2015
+     },
+     {
+      "month": 9,
+      "year": 2016
+     },
+     {
+      "month": 10,
+      "year": 2008
+     },
+     {
+      "month": 11,
+      "year": 2016
+     },
+     {
+      "month": 12,
+      "year": 2022
+     }
+    ],
+    "raw_sha256": "d3a687e025982aaa9ca70b2ff782c4168669138ba10074f3e96373283fe4c255",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_ulu_pandan_depot.csv.gz",
+    "derived_sha256": "cdb74447e78c53127cdcefcce80f73e1fe4101ece879a9f1173ad26634bf2839",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.3264&lon=103.7532&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_ulu_pandan_depot.json",
+    "raw_sha256": "24217e8b614dc5e7cb6b4f0e5e90d203d545d582f070932ccb7a6f54e92b59f0",
+    "raw_committed": true
+   }
+  },
+  "seletar_depot": {
+   "lat": 1.3936,
+   "lon": 103.8391,
+   "retrieved_utc": "2026-11-06T09:25:23+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.3936&lon=103.8391&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.3936,
+     "longitude": 103.8391,
+     "elevation": 17.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2006
+     },
+     {
+      "month": 2,
+      "year": 2023
+     },
+     {
+      "month": 3,
+      "year": 2017
+     },
+     {
+      "month": 4,
+      "year": 2014
+     },
+     {
+      "month": 5,
+      "year": 2013
+     },
+     {
+      "month": 6,
+      "year": 2014
+     },
+     {
+      "month": 7,
+      "year": 2013
+     },
+     {
+      "month": 8,
+      "year": 2007
+     },
+     {
+      "month": 9,
+      "year": 2013
+     },
+     {
+      "month": 10,
+      "year": 2009
+     },
+     {
+      "month": 11,
+      "year": 2009
+     },
+     {
+      "month": 12,
+      "year": 2023
+     }
+    ],
+    "raw_sha256": "7b270e4562892e23895600b8b57347abea4cb2ced40de3b48eac09988066e89d",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_seletar_depot.csv.gz",
+    "derived_sha256": "f420803632d9c2894c9fdc1abd696f0bad906e53d5a70ec23a390c4151e45898",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.3936&lon=103.8391&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_seletar_depot.json",
+    "raw_sha256": "2e6da932b117bd581a712c757d5b5de43232ee0152e37a1599b6189d1711a49f",
+    "raw_committed": true
+   }
+  },
+  "soon_lee_depot": {
+   "lat": 1.3311,
+   "lon": 103.6978,
+   "retrieved_utc": "2026-11-06T09:25:29+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.3311&lon=103.6978&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.3311,
+     "longitude": 103.6978,
+     "elevation": 8.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2006
+     },
+     {
+      "month": 2,
+      "year": 2022
+     },
+     {
+      "month": 3,
+      "year": 2017
+     },
+     {
+      "month": 4,
+      "year": 2014
+     },
+     {
+      "month": 5,
+      "year": 2010
+     },
+     {
+      "month": 6,
+      "year": 2014
+     },
+     {
+      "month": 7,
+      "year": 2011
+     },
+     {
+      "month": 8,
+      "year": 2007
+     },
+     {
+      "month": 9,
+      "year": 2013
+     },
+     {
+      "month": 10,
+      "year": 2009
+     },
+     {
+      "month": 11,
+      "year": 2021
+     },
+     {
+      "month": 12,
+      "year": 2006
+     }
+    ],
+    "raw_sha256": "e209c9685901dc60f4c5ed4e017dcf13589fe15bbcfd848f5c215bf2cad048f8",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_soon_lee_depot.csv.gz",
+    "derived_sha256": "15544a790346ee85c42f1c0a2c82aa2b44995a3d6026f8f436a60795aa1d8dbf",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.3311&lon=103.6978&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_soon_lee_depot.json",
+    "raw_sha256": "de21c314cb85a42e6d1dffb8ed24ac805968a6f63f083442e1a162e16dc725cd",
+    "raw_committed": true
+   }
+  },
+  "bedok_north_depot": {
+   "lat": 1.3384,
+   "lon": 103.9477,
+   "retrieved_utc": "2026-11-06T09:25:36+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.3384&lon=103.9477&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.3384,
+     "longitude": 103.9477,
+     "elevation": 11.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2006
+     },
+     {
+      "month": 2,
+      "year": 2022
+     },
+     {
+      "month": 3,
+      "year": 2023
+     },
+     {
+      "month": 4,
+      "year": 2014
+     },
+     {
+      "month": 5,
+      "year": 2009
+     },
+     {
+      "month": 6,
+      "year": 2014
+     },
+     {
+      "month": 7,
+      "year": 2023
+     },
+     {
+      "month": 8,
+      "year": 2019
+     },
+     {
+      "month": 9,
+      "year": 2010
+     },
+     {
+      "month": 10,
+      "year": 2008
+     },
+     {
+      "month": 11,
+      "year": 2009
+     },
+     {
+      "month": 12,
+      "year": 2011
+     }
+    ],
+    "raw_sha256": "28ce5d9c6edcab9f75e559c62fcc3885a23b464d9a1c4dfd25c96f0ab76c86ef",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_bedok_north_depot.csv.gz",
+    "derived_sha256": "43433d9bdeb20d72b79fd1933bf7d167c59beba91ff186ddb43a2812476ca02c",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.3384&lon=103.9477&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_bedok_north_depot.json",
+    "raw_sha256": "acecb88ada24c25dbc268a4eb8535f0bedcd2731a91b16f7f8068fa19caa3bde",
+    "raw_committed": true
+   }
+  },
+  "tampines_north_int": {
+   "lat": 1.3685,
+   "lon": 103.9396,
+   "retrieved_utc": "2026-11-06T09:25:43+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.3685&lon=103.9396&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.3685,
+     "longitude": 103.9396,
+     "elevation": 18.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2006
+     },
+     {
+      "month": 2,
+      "year": 2022
+     },
+     {
+      "month": 3,
+      "year": 2023
+     },
+     {
+      "month": 4,
+      "year": 2014
+     },
+     {
+      "month": 5,
+      "year": 2009
+     },
+     {
+      "month": 6,
+      "year": 2014
+     },
+     {
+      "month": 7,
+      "year": 2023
+     },
+     {
+      "month": 8,
+      "year": 2019
+     },
+     {
+      "month": 9,
+      "year": 2010
+     },
+     {
+      "month": 10,
+      "year": 2008
+     },
+     {
+      "month": 11,
+      "year": 2009
+     },
+     {
+      "month": 12,
+      "year": 2011
+     }
+    ],
+    "raw_sha256": "53cc9db4d0b6ef0911bbfa82c5cbd453f382621403d9d8bf01ddb64eef5d429a",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_tampines_north_int.csv.gz",
+    "derived_sha256": "7bb66d29e00d0258f227ce95a06e552c86ce6a259b322c7c6b5163d5da476ce9",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.3685&lon=103.9396&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_tampines_north_int.json",
+    "raw_sha256": "8400201ef2c24133a0647541841ee91fae09aa49bc84e9e2cd4a2c4ac04a197e",
+    "raw_committed": true
+   }
+  },
+  "yio_chu_kang_int": {
+   "lat": 1.3828,
+   "lon": 103.8448,
+   "retrieved_utc": "2026-11-06T09:25:49+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.3828&lon=103.8448&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.3828,
+     "longitude": 103.8448,
+     "elevation": 10.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2006
+     },
+     {
+      "month": 2,
+      "year": 2023
+     },
+     {
+      "month": 3,
+      "year": 2017
+     },
+     {
+      "month": 4,
+      "year": 2014
+     },
+     {
+      "month": 5,
+      "year": 2013
+     },
+     {
+      "month": 6,
+      "year": 2014
+     },
+     {
+      "month": 7,
+      "year": 2013
+     },
+     {
+      "month": 8,
+      "year": 2007
+     },
+     {
+      "month": 9,
+      "year": 2013
+     },
+     {
+      "month": 10,
+      "year": 2009
+     },
+     {
+      "month": 11,
+      "year": 2009
+     },
+     {
+      "month": 12,
+      "year": 2023
+     }
+    ],
+    "raw_sha256": "e57f7de42ae8c6a842fba17a1ea9a2764d94b1e3c242b1378d1d48e21040d714",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_yio_chu_kang_int.csv.gz",
+    "derived_sha256": "388d8d0269d89dc79522b8a6a0f6e6dbbf2f0659139e6367f8f412af05d857db",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.3828&lon=103.8448&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_yio_chu_kang_int.json",
+    "raw_sha256": "e5c13b01256db26bd4164ba89491fb9ba5a6744cd51ff967eb1de1620b0888a4",
+    "raw_committed": true
+   }
+  },
+  "punggol_int": {
+   "lat": 1.4043,
+   "lon": 103.9025,
+   "retrieved_utc": "2026-11-06T09:25:56+00:00",
+   "tmy": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=1.4043&lon=103.9025&usehorizon=1&outputformat=json",
+    "location": {
+     "latitude": 1.4043,
+     "longitude": 103.9025,
+     "elevation": 18.0,
+     "irradiance_time_offset": 0.5
+    },
+    "meteo_data": {
+     "radiation_db": "PVGIS-ERA5",
+     "meteo_db": "ERA5",
+     "year_min": 2005,
+     "year_max": 2023,
+     "use_horizon": true,
+     "horizon_db": "DEM-calculated"
+    },
+    "months_selected": [
+     {
+      "month": 1,
+      "year": 2007
+     },
+     {
+      "month": 2,
+      "year": 2006
+     },
+     {
+      "month": 3,
+      "year": 2010
+     },
+     {
+      "month": 4,
+      "year": 2015
+     },
+     {
+      "month": 5,
+      "year": 2021
+     },
+     {
+      "month": 6,
+      "year": 2014
+     },
+     {
+      "month": 7,
+      "year": 2016
+     },
+     {
+      "month": 8,
+      "year": 2019
+     },
+     {
+      "month": 9,
+      "year": 2020
+     },
+     {
+      "month": 10,
+      "year": 2008
+     },
+     {
+      "month": 11,
+      "year": 2009
+     },
+     {
+      "month": 12,
+      "year": 2023
+     }
+    ],
+    "raw_sha256": "8aa59b0d1484e348ffae6a84f653b23fa18f6da07336a6cfae1ce31b7d31f72a",
+    "raw_committed": false,
+    "derived_file": "data/pvgis/tmy_punggol_int.csv.gz",
+    "derived_sha256": "cc93d291d02cb929c39e80bdeb241cdc43edc97ccb11f7f1973dcadf70c75a28",
+    "rows": 8760
+   },
+   "pvcalc": {
+    "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=1.4043&lon=103.9025&peakpower=1&loss=12.33&angle=10&aspect=0.0&raddatabase=PVGIS-ERA5&mountingplace=free&pvtechchoice=crystSi&usehorizon=1&outputformat=json",
+    "file": "data/pvgis/pvcalc_punggol_int.json",
+    "raw_sha256": "278076b53eff90787fa9e69699410e212a7e309216c1b9cdba95b7c38e01b925",
+    "raw_committed": true
+   }
+  }
+ }
+}

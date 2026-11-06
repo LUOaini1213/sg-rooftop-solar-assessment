@@ -1,0 +1,19 @@
+{
+ "page_url": "https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2",
+ "csv_url": "https://www.ema.gov.sg/content/dam/corporate/resources/singapore-energy-statistics/chapter-2/chart/GEFBMF.csv",
+ "retrieved_utc": "2026-11-06T09:26:26+00:00",
+ "csv_sha256": "c1ecc231aed33adf31e690a51983933bc26b5577a2899fcac29517589b6ae520",
+ "csv_committed": false,
+ "year": 2025,
+ "grid_emission_factor_kg_per_kwh": 0.404,
+ "build_margin_kg_per_kwh": 0.389,
+ "years_in_csv": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ]
+}

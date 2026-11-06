@@ -1,0 +1,10 @@
+{
+ "endpoint": "https://overpass-api.de/api/interpreter",
+ "query": "[out:json][timeout:120];\nway(id:382373213,624726533,723349898,173767857,174281662,1103346201,1004638432,159136483);\nout tags geom;\nway(id:223929524,382375428,382376758,174281640);\nout tags;\n",
+ "retrieved_utc": "2026-11-06T09:24:23+00:00",
+ "osm_base_timestamp": "2026-11-06T09:23:06Z",
+ "raw_response_sha256": "da7608c5a7bc904d35f7ab7957fe37b3749e04929eaed81afba3018c05c37a07",
+ "raw_response_committed": false,
+ "derived_file": "data/osm/roofs.geojson",
+ "derived_sha256": "7be99c0630d626b7f87b7d61b20f01696c90aab455910d324cd45a89e7f3618d"
+}
