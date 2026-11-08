@@ -63,6 +63,8 @@ def test_real_roofs_are_ordered_and_positive(cfg):
     assert set(areas) == {s["id"] for s in cfg["sites"]}
     for a in areas.values():
         assert 0 < a.usable_m2 <= a.after_setback_m2 <= a.footprint_m2
+        if cfg["geometry"]["edge_setback_m"] > 0:
+            assert a.after_setback_m2 < a.footprint_m2  # the setback must actually be applied
 
 
 def test_real_roof_utilisation_scale_is_linear(cfg):

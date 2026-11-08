@@ -105,3 +105,10 @@ def test_economics_summary_consistent(full_run, cfg):
         ec = full_run["summary"]["economics"][lname]
         assert ec["lcoe_sgd_per_kwh"] == pytest.approx(lcoe(e["capex_sgd_per_kwp"], p["specific_yield_kwh_kwp"], e))
         assert ec["capex_total_sgd"] == pytest.approx(e["capex_sgd_per_kwp"] * p["kwp"])
+
+
+def test_crosscheck_differences_are_model_relative_to_pvgis(full_run):
+    for r in full_run["crosscheck"].itertuples():
+        assert r.yield_diff_pct == pytest.approx(100 * (r.model_yield_kwh_kwp / r.pvgis_yield_kwh_kwp - 1))
+        assert r.poa_diff_pct == pytest.approx(100 * (r.model_poa_kwh_m2 / r.pvgis_poa_kwh_m2 - 1))
+        assert r.pvgis_pr == pytest.approx(r.pvgis_yield_kwh_kwp / r.pvgis_poa_kwh_m2)

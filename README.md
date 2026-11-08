@@ -255,13 +255,18 @@ this README from the template and `results/`, so editing any number here fails C
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
 25 deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer). The full suite (89 tests)
-caught **25 of 25**. Because the "results unchanged" and
-"README unchanged" tests catch almost any change, the script also reruns each mutant against the physics and unit
-tests alone (79 tests), which caught **25 of 25**. Missed by the physics and
-unit tests (caught only by the golden tests): none. Missed by every test:
-none. [`results/mutation_report.json`](results/mutation_report.json) lists every
-mutant, the bug it represents and its outcome.
+README renderer), one at a time, on a throw-away copy. The full suite (89 tests) caught
+**25 of 25**. Because the golden tests ("results unchanged",
+"README unchanged") catch almost any change, every mutant is also run against the physics and unit tests alone
+(79 tests), which caught **25 of 25**
+(missed: none; missed by every test: none).
+
+Those counts come after the tests were improved in response to earlier rounds, so they flatter the suite. As a
+check, mutants M26, M27, M28, M29, M30, M31 were written only after all earlier mutants were caught. Against the
+tests as they stood then, the physics and unit tests caught **3 of
+6** (missed: M28, M29, M30); a test was then added
+for each miss. Reports: [`results/mutation_report.json`](results/mutation_report.json) (final) and
+[`results/mutation_report_fresh.json`](results/mutation_report_fresh.json); the git history keeps every round.
 
 ## Data sources and licences
 

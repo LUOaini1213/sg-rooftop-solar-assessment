@@ -4,7 +4,7 @@ Template syntax:
   {{ dotted.path | format-spec }}   value from the results context, Python format spec
   {{ table:name }}                  a Markdown table built from a results CSV
 
-The context is {summary, provenance, mutation, config}; ``config`` is the copy
+The context is {summary, provenance, mutation, mutation_fresh, config}; ``config`` is the copy
 of the assumptions stored in results/provenance.json. Every number in the
 README therefore comes from a file under results/.
 """
@@ -53,6 +53,7 @@ def load_context(results_dir: Path = RESULTS_DIR) -> dict:
         "summary": j("summary.json"),
         "provenance": prov,
         "mutation": j("mutation_report.json"),
+        "mutation_fresh": j("mutation_report_fresh.json"),
         "config": prov.get("config", {}),
     }
 

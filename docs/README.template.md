@@ -183,13 +183,18 @@ this README from the template and `results/`, so editing any number here fails C
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
 {{mutation.mutants_total}} deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer). The full suite ({{mutation.baseline_tests}} tests)
-caught **{{mutation.killed_full}} of {{mutation.mutants_total}}**. Because the "results unchanged" and
-"README unchanged" tests catch almost any change, the script also reruns each mutant against the physics and unit
-tests alone ({{mutation.invariant_tests}} tests), which caught **{{mutation.killed_invariant}} of {{mutation.mutants_total}}**. Missed by the physics and
-unit tests (caught only by the golden tests): {{mutation.survivors_invariant | join}}. Missed by every test:
-{{mutation.survivors_full | join}}. [`results/mutation_report.json`](results/mutation_report.json) lists every
-mutant, the bug it represents and its outcome.
+README renderer), one at a time, on a throw-away copy. The full suite ({{mutation.baseline_tests}} tests) caught
+**{{mutation.killed_full}} of {{mutation.mutants_total}}**. Because the golden tests ("results unchanged",
+"README unchanged") catch almost any change, every mutant is also run against the physics and unit tests alone
+({{mutation.invariant_tests}} tests), which caught **{{mutation.killed_invariant}} of {{mutation.mutants_total}}**
+(missed: {{mutation.survivors_invariant | join}}; missed by every test: {{mutation.survivors_full | join}}).
+
+Those counts come after the tests were improved in response to earlier rounds, so they flatter the suite. As a
+check, mutants {{mutation_fresh.ids | join}} were written only after all earlier mutants were caught. Against the
+tests as they stood then, the physics and unit tests caught **{{mutation_fresh.killed_invariant}} of
+{{mutation_fresh.mutants_total}}** (missed: {{mutation_fresh.survivors_invariant | join}}); a test was then added
+for each miss. Reports: [`results/mutation_report.json`](results/mutation_report.json) (final) and
+[`results/mutation_report_fresh.json`](results/mutation_report_fresh.json); the git history keeps every round.
 
 ## Data sources and licences
 

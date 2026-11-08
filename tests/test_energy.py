@@ -161,3 +161,10 @@ def test_cell_temperature_follows_irradiance_reaching_the_module(weather, cfg):
     rows = _sim(weather, cfg, tilt=20.0)
     assert rows.stages_kwh_per_kwp["rows"] < isolated.stages_kwh_per_kwp["rows"]
     assert rows.max_cell_temp_c < isolated.max_cell_temp_c
+
+
+def test_more_wind_cools_modules_and_raises_output(cfg):
+    calm = _sim(make_weather(wind=0.5), cfg)
+    windy = _sim(make_weather(wind=5.0), cfg)
+    assert windy.max_cell_temp_c < calm.max_cell_temp_c
+    assert windy.specific_yield > calm.specific_yield
