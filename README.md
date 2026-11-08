@@ -57,9 +57,9 @@ and the tilt itself lowers the specific yield (-5.3%), for
 effects) so that both tools see the same geometry. Mean difference in specific yield:
 **+0.5%** (site range
 -0.5% to +2.5%).
-The close match partly comes from differences that cancel: this model receives
--1.6% less in-plane irradiation (typical-year file vs PVGIS's
-multi-year mean) but loses less to heat (5.7%
+The close match partly comes from differences that cancel: this model's in-plane irradiation differs from
+PVGIS's by -1.6% on average (typical-year file vs PVGIS's
+multi-year mean), but it loses less to heat (5.7%
 with the SAPM open-rack model vs PVGIS's 9.3% for
 temperature plus low irradiance), so its PR is higher (0.796 vs
 0.779).
@@ -122,7 +122,9 @@ Portfolio AC energy, `low_tilt` layout, MWh per month (`portfolio.low_tilt.month
 
 One parameter at a time, `low_tilt` layout, change in portfolio energy against the base case of
 11,607 MWh/yr ([`results/sensitivity.csv`](results/sensitivity.csv)). Tilt also
-changes the row pitch; efficiency and utilisation change capacity, not specific yield.
+changes the row pitch; efficiency and utilisation change capacity, not specific yield. Flatter modules gain a
+little in this model; the base tilt is an assumption, and how tilt affects rain run-off and soiling is not
+modelled.
 
 | Parameter | Base | Low setting → energy change | High setting → energy change | Swing (pp) |
 |---|---:|---:|---:|---:|
@@ -137,8 +139,8 @@ Avoided emissions = annual energy × EMA's Grid Emission Factor for 2025
 (0.404 kg CO₂/kWh, Singapore Energy Statistics
 2026): **4,689 t CO₂/yr** for the `low_tilt`
 layout. With EMA's build-margin factor (0.389 kg CO₂/kWh) it is
-4,515 t CO₂/yr. Both are CO₂ only and use an average,
-not a marginal, factor.
+4,515 t CO₂/yr. Both are CO₂ only, and neither is a
+measured marginal factor for the generation that solar would actually displace.
 
 **Illustrative only — the two prices below are placeholders, not quotes or tariffs.** With a capex of
 SGD 1,000/kWp and SERIS's financial assumptions (O&M
@@ -253,11 +255,11 @@ this README from the template and `results/`, so editing any number here fails C
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
 25 deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer). The full suite (86 tests)
+README renderer). The full suite (89 tests)
 caught **25 of 25**. Because the "results unchanged" and
 "README unchanged" tests catch almost any change, the script also reruns each mutant against the physics and unit
-tests alone (76 tests), which caught **22 of 25**. Missed by the physics and
-unit tests (caught only by the golden tests): M11, M16, M24. Missed by every test:
+tests alone (79 tests), which caught **25 of 25**. Missed by the physics and
+unit tests (caught only by the golden tests): none. Missed by every test:
 none. [`results/mutation_report.json`](results/mutation_report.json) lists every
 mutant, the bug it represents and its outcome.
 

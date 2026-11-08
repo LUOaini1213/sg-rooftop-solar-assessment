@@ -44,9 +44,9 @@ and the tilt itself lowers the specific yield ({{summary.layout_comparison.tilte
 effects) so that both tools see the same geometry. Mean difference in specific yield:
 **{{summary.crosscheck.pvgis_mean_yield_diff_pct | +.1f}}%** (site range
 {{summary.crosscheck.pvgis_min_yield_diff_pct | +.1f}}% to {{summary.crosscheck.pvgis_max_yield_diff_pct | +.1f}}%).
-The close match partly comes from differences that cancel: this model receives
-{{summary.crosscheck.pvgis_mean_poa_diff_pct | +.1f}}% less in-plane irradiation (typical-year file vs PVGIS's
-multi-year mean) but loses less to heat ({{summary.crosscheck.model_isolated_mean_temperature_loss_pct | .1f}}%
+The close match partly comes from differences that cancel: this model's in-plane irradiation differs from
+PVGIS's by {{summary.crosscheck.pvgis_mean_poa_diff_pct | +.1f}}% on average (typical-year file vs PVGIS's
+multi-year mean), but it loses less to heat ({{summary.crosscheck.model_isolated_mean_temperature_loss_pct | .1f}}%
 with the SAPM open-rack model vs PVGIS's {{summary.crosscheck.pvgis_mean_temp_irradiance_loss_pct | .1f}}% for
 temperature plus low irradiance), so its PR is higher ({{summary.crosscheck.model_isolated_mean_pr | .3f}} vs
 {{summary.crosscheck.pvgis_mean_pr | .3f}}).
@@ -88,7 +88,9 @@ Portfolio AC energy, `low_tilt` layout, MWh per month (`portfolio.low_tilt.month
 
 One parameter at a time, `low_tilt` layout, change in portfolio energy against the base case of
 {{summary.sensitivity_base_mwh | ,.0f}} MWh/yr ([`results/sensitivity.csv`](results/sensitivity.csv)). Tilt also
-changes the row pitch; efficiency and utilisation change capacity, not specific yield.
+changes the row pitch; efficiency and utilisation change capacity, not specific yield. Flatter modules gain a
+little in this model; the base tilt is an assumption, and how tilt affects rain run-off and soiling is not
+modelled.
 
 {{table:sensitivity}}
 
@@ -98,8 +100,8 @@ Avoided emissions = annual energy × EMA's Grid Emission Factor for {{config.car
 ({{config.carbon.grid_emission_factor_kg_per_kwh}} kg CO₂/kWh, Singapore Energy Statistics
 {{config.carbon.ses_edition}}): **{{summary.portfolio.low_tilt.avoided_tco2 | ,.0f}} t CO₂/yr** for the `low_tilt`
 layout. With EMA's build-margin factor ({{config.carbon.build_margin_kg_per_kwh}} kg CO₂/kWh) it is
-{{summary.portfolio.low_tilt.avoided_tco2_build_margin | ,.0f}} t CO₂/yr. Both are CO₂ only and use an average,
-not a marginal, factor.
+{{summary.portfolio.low_tilt.avoided_tco2_build_margin | ,.0f}} t CO₂/yr. Both are CO₂ only, and neither is a
+measured marginal factor for the generation that solar would actually displace.
 
 **Illustrative only — the two prices below are placeholders, not quotes or tariffs.** With a capex of
 SGD {{config.economics.capex_sgd_per_kwp | ,d}}/kWp and SERIS's financial assumptions (O&M

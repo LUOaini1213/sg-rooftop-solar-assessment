@@ -88,6 +88,21 @@ MUTANTS = [
      'f"{r.pr:.2f}", f"{r.avoided_tco2:,.0f}"]', "README table rounds PR differently"),
     ("M25", "src/sgsolar/pvgis.py", 'total = fixed_losses_product(cfg) * float(cfg["system"]["eta_inv_nom"])',
      "total = fixed_losses_product(cfg)", "PVGIS loss parameter omits the inverter"),
+    # M26-M31 were written after the test suite had reached 25/25, as a check that
+    # the tests generalise beyond the bugs they were tuned against.
+    ("M26", "src/sgsolar/energy.py", 'sky_d * float(iam_diff["sky"])', 'sky_d * float(iam_diff["ground"])',
+     "sky-diffuse IAM uses the ground-diffuse factor"),
+    ("M27", "src/sgsolar/layout.py", 'pitch = mod["slant_length_m"] / gcr', 'pitch = mod["slant_length_m"] * gcr',
+     "row pitch multiplied instead of divided by GCR"),
+    ("M28", "src/sgsolar/geometry.py", 'usable_area(poly, geo["edge_setback_m"], geo["min_continuous_area_m2"], util)',
+     'usable_area(poly, 0.0, geo["min_continuous_area_m2"], util)', "edge setback ignored for the real roofs"),
+    ("M29", "src/sgsolar/pipeline.py", '"yield_diff_pct": 100.0 * (sim.specific_yield / float(tot["E_y"]) - 1.0)',
+     '"yield_diff_pct": 100.0 * (float(tot["E_y"]) / sim.specific_yield - 1.0)',
+     "PVGIS cross-check difference computed the wrong way round"),
+    ("M30", "src/sgsolar/energy.py", 'weather["wind_speed"].to_numpy(dtype=float), **tparams',
+     '0.0 * weather["wind_speed"].to_numpy(dtype=float), **tparams', "wind cooling ignored in cell temperature"),
+    ("M31", "src/sgsolar/economics.py", "return lcoe_sgd_per_kwh * energy / (1 + opex)",
+     "return lcoe_sgd_per_kwh * energy / opex", "implied capex drops the capex term"),
 ]
 
 
@@ -117,6 +132,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", default="", help="comma-separated mutant ids")
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--tag", default="", help="write results/mutation_report_<tag>.json (allowed with --only)")
     ap.add_argument("--bootstrap", action="store_true",
                     help="first run only: README/report do not exist yet, so skip the tests that read them")
     args = ap.parse_args()
@@ -182,7 +198,14 @@ def main() -> None:
     report["killed_invariant"] = sum(m["killed_invariant"] for m in report["mutants"])
     report["survivors_full"] = [m["id"] for m in report["mutants"] if not m["killed_full"]]
     report["survivors_invariant"] = [m["id"] for m in report["mutants"] if not m["killed_invariant"]]
-    if not args.only or args.bootstrap:  # a bootstrap report is flagged and fails the report test
+    report["ids"] = [m["id"] for m in report["mutants"]]
+    if args.tag:
+        out = REPO / "results" / f"mutation_report_{args.tag}.json"
+        out.write_text(json.dumps(report, indent=1) + "
+", encoding="utf-8", newline="
+")
+        print(f"report -> {out.relative_to(REPO)}")
+    elif not args.only or args.bootstrap:  # a bootstrap report is flagged and fails the report test
         out = REPO / "results" / "mutation_report.json"
         out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"report -> {out.relative_to(REPO)}")
