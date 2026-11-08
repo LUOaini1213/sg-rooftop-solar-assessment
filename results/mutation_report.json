@@ -1,0 +1,271 @@
+{
+ "bootstrap": false,
+ "deselected_tests": [
+  "test_mutation_report_is_present_and_complete"
+ ],
+ "mutants": [
+  {
+   "id": "M01",
+   "file": "src/sgsolar/geometry.py",
+   "bug": "edge setback grows the roof instead of shrinking it",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 38 passed, 11 deselected in 18.40s",
+   "full_result": "1 failed, 38 passed, 11 deselected in 18.40s"
+  },
+  {
+   "id": "M02",
+   "file": "src/sgsolar/geometry.py",
+   "bug": "minimum-area filter inverted",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 38 passed, 11 deselected in 9.93s",
+   "full_result": "1 failed, 38 passed, 11 deselected in 9.93s"
+  },
+  {
+   "id": "M03",
+   "file": "src/sgsolar/geometry.py",
+   "bug": "utilisation factor not applied",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 38 passed, 11 deselected in 9.12s",
+   "full_result": "1 failed, 38 passed, 11 deselected in 9.12s"
+  },
+  {
+   "id": "M04",
+   "file": "src/sgsolar/layout.py",
+   "bug": "row-pitch formula uses * tan instead of / tan",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 57 passed, 11 deselected in 13.39s",
+   "full_result": "1 failed, 57 passed, 11 deselected in 13.39s"
+  },
+  {
+   "id": "M05",
+   "file": "src/sgsolar/layout.py",
+   "bug": "profile angle projection inverted",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 55 passed, 11 deselected in 8.45s",
+   "full_result": "1 failed, 55 passed, 11 deselected in 8.45s"
+  },
+  {
+   "id": "M06",
+   "file": "src/sgsolar/layout.py",
+   "bug": "capacity ignores the ground coverage ratio",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 60 passed, 11 deselected in 6.40s",
+   "full_result": "1 failed, 60 passed, 11 deselected in 6.40s"
+  },
+  {
+   "id": "M07",
+   "file": "src/sgsolar/layout.py",
+   "bug": "walkway GCR cap ignored",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 58 passed, 11 deselected in 6.54s",
+   "full_result": "1 failed, 58 passed, 11 deselected in 6.54s"
+  },
+  {
+   "id": "M08",
+   "file": "src/sgsolar/layout.py",
+   "bug": "morning/afternoon sun azimuth swapped",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 53 passed, 11 deselected in 6.31s",
+   "full_result": "1 failed, 53 passed, 11 deselected in 6.31s"
+  },
+  {
+   "id": "M09",
+   "file": "src/sgsolar/energy.py",
+   "bug": "temperature coefficient sign flipped",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 22 passed, 11 deselected in 5.30s",
+   "full_result": "1 failed, 22 passed, 11 deselected in 5.30s"
+  },
+  {
+   "id": "M10",
+   "file": "src/sgsolar/energy.py",
+   "bug": "soiling loss not applied",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 27 passed, 11 deselected in 6.12s",
+   "full_result": "1 failed, 27 passed, 11 deselected in 6.12s"
+  },
+  {
+   "id": "M11",
+   "file": "src/sgsolar/energy.py",
+   "bug": "reflection (IAM) not applied to beam",
+   "compiled": true,
+   "killed_invariant": false,
+   "killed_full": true,
+   "invariant_result": "76 passed, 11 deselected in 15.40s",
+   "full_result": "1 failed, 51 passed, 1 deselected in 11.51s"
+  },
+  {
+   "id": "M12",
+   "file": "src/sgsolar/energy.py",
+   "bug": "PVGIS half-hour time offset ignored",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 35 passed, 11 deselected in 4.65s",
+   "full_result": "1 failed, 35 passed, 11 deselected in 4.65s"
+  },
+  {
+   "id": "M13",
+   "file": "src/sgsolar/energy.py",
+   "bug": "inverter sized at DC nameplate (DC/AC ratio ignored)",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 31 passed, 11 deselected in 3.91s",
+   "full_result": "1 failed, 31 passed, 11 deselected in 3.91s"
+  },
+  {
+   "id": "M14",
+   "file": "src/sgsolar/energy.py",
+   "bug": "PR computed on horizontal irradiation",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 21 passed, 11 deselected in 2.40s",
+   "full_result": "1 failed, 21 passed, 11 deselected in 2.40s"
+  },
+  {
+   "id": "M15",
+   "file": "src/sgsolar/energy.py",
+   "bug": "waterfall losses relative to the previous step, not the reference",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 21 passed, 11 deselected in 1.41s",
+   "full_result": "1 failed, 21 passed, 11 deselected in 1.41s"
+  },
+  {
+   "id": "M16",
+   "file": "src/sgsolar/energy.py",
+   "bug": "cell temperature driven by unshaded instead of row irradiance",
+   "compiled": true,
+   "killed_invariant": false,
+   "killed_full": true,
+   "invariant_result": "76 passed, 11 deselected in 3.66s",
+   "full_result": "1 failed, 51 passed, 1 deselected in 4.30s"
+  },
+  {
+   "id": "M17",
+   "file": "src/sgsolar/energy.py",
+   "bug": "Wh to kWh conversion wrong",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 20 passed, 11 deselected in 1.30s",
+   "full_result": "1 failed, 20 passed, 11 deselected in 1.30s"
+  },
+  {
+   "id": "M18",
+   "file": "src/sgsolar/economics.py",
+   "bug": "energy discounted one year late",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 14 passed, 11 deselected in 1.16s",
+   "full_result": "1 failed, 14 passed, 11 deselected in 1.16s"
+  },
+  {
+   "id": "M19",
+   "file": "src/sgsolar/economics.py",
+   "bug": "kg/t unit slip in avoided CO2",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 12 passed, 11 deselected in 1.23s",
+   "full_result": "1 failed, 12 passed, 11 deselected in 1.23s"
+  },
+  {
+   "id": "M20",
+   "file": "src/sgsolar/economics.py",
+   "bug": "payback inverted",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 17 passed, 11 deselected in 1.04s",
+   "full_result": "1 failed, 17 passed, 11 deselected in 1.04s"
+  },
+  {
+   "id": "M21",
+   "file": "src/sgsolar/pipeline.py",
+   "bug": "energy from roof area instead of capacity",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 65 passed, 11 deselected in 4.07s",
+   "full_result": "1 failed, 65 passed, 11 deselected in 4.07s"
+  },
+  {
+   "id": "M22",
+   "file": "src/sgsolar/pipeline.py",
+   "bug": "tornado sorted the wrong way",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 74 passed, 11 deselected in 4.23s",
+   "full_result": "1 failed, 74 passed, 11 deselected in 4.23s"
+  },
+  {
+   "id": "M23",
+   "file": "src/sgsolar/pipeline.py",
+   "bug": "portfolio PR not capacity-weighted",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 67 passed, 11 deselected in 3.84s",
+   "full_result": "1 failed, 67 passed, 11 deselected in 3.84s"
+  },
+  {
+   "id": "M24",
+   "file": "src/sgsolar/readme.py",
+   "bug": "README table rounds PR differently",
+   "compiled": true,
+   "killed_invariant": false,
+   "killed_full": true,
+   "invariant_result": "76 passed, 11 deselected in 3.24s",
+   "full_result": "1 failed, 58 passed, 1 deselected in 3.69s"
+  },
+  {
+   "id": "M25",
+   "file": "src/sgsolar/pvgis.py",
+   "bug": "PVGIS loss parameter omits the inverter",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 3 passed, 11 deselected in 0.86s",
+   "full_result": "1 failed, 3 passed, 11 deselected in 0.86s"
+  }
+ ],
+ "baseline_tests": 86,
+ "invariant_tests": 76,
+ "baseline_passed": true,
+ "baseline_summary": "86 passed, 1 deselected in 24.86s",
+ "mutants_total": 25,
+ "killed_full": 25,
+ "killed_invariant": 22,
+ "survivors_full": [],
+ "survivors_invariant": [
+  "M11",
+  "M16",
+  "M24"
+ ]
+}

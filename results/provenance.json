@@ -1,0 +1,241 @@
+{
+ "python": "3.11",
+ "packages": {
+  "pvlib": "0.16.1",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "shapely": "2.2.0",
+  "pyproj": "3.7.2"
+ },
+ "retrieval_date": "2026-11-06",
+ "osm": {
+  "base_timestamp": "2026-11-06T09:23:06Z",
+  "retrieved_utc": "2026-11-06T09:24:23+00:00",
+  "derived_sha256": "7be99c0630d626b7f87b7d61b20f01696c90aab455910d324cd45a89e7f3618d"
+ },
+ "pvgis": {
+  "version": "5.3",
+  "database": "PVGIS-ERA5",
+  "year_min": 2005,
+  "year_max": 2023,
+  "irradiance_time_offset_h": 0.5,
+  "pvcalc_loss_pct": 12.33,
+  "credit": "PVGIS © European Communities, 2001-2026"
+ },
+ "ema": {
+  "page_url": "https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2",
+  "csv_url": "https://www.ema.gov.sg/content/dam/corporate/resources/singapore-energy-statistics/chapter-2/chart/GEFBMF.csv",
+  "retrieved_utc": "2026-11-06T09:26:26+00:00",
+  "csv_sha256": "c1ecc231aed33adf31e690a51983933bc26b5577a2899fcac29517589b6ae520",
+  "year": 2025
+ },
+ "config": {
+  "project": {
+   "python": "3.11",
+   "retrieval_date": "2026-11-06"
+  },
+  "sites": [
+   {
+    "id": "bulim_depot",
+    "label": "Bulim Bus Depot (main building)",
+    "kind": "depot",
+    "osm_way": 382373213,
+    "osm_context_way": 223929524
+   },
+   {
+    "id": "ulu_pandan_depot",
+    "label": "Ulu Pandan Bus Depot (main building)",
+    "kind": "depot",
+    "osm_way": 624726533,
+    "osm_context_way": 382375428
+   },
+   {
+    "id": "seletar_depot",
+    "label": "Seletar Bus Depot (main building)",
+    "kind": "depot",
+    "osm_way": 723349898,
+    "osm_context_way": 382376758
+   },
+   {
+    "id": "soon_lee_depot",
+    "label": "Soon Lee Bus Depot",
+    "kind": "depot",
+    "osm_way": 173767857,
+    "osm_context_way": null
+   },
+   {
+    "id": "bedok_north_depot",
+    "label": "Bedok North Bus Depot (main building)",
+    "kind": "depot",
+    "osm_way": 174281662,
+    "osm_context_way": 174281640
+   },
+   {
+    "id": "tampines_north_int",
+    "label": "Tampines North Bus Interchange",
+    "kind": "interchange",
+    "osm_way": 1103346201,
+    "osm_context_way": null
+   },
+   {
+    "id": "yio_chu_kang_int",
+    "label": "Yio Chu Kang Bus Interchange",
+    "kind": "interchange",
+    "osm_way": 1004638432,
+    "osm_context_way": null
+   },
+   {
+    "id": "punggol_int",
+    "label": "Punggol Bus Interchange",
+    "kind": "interchange",
+    "osm_way": 159136483,
+    "osm_context_way": null
+   }
+  ],
+  "geometry": {
+   "projected_crs": "EPSG:3414",
+   "edge_setback_m": 1.5,
+   "min_continuous_area_m2": 130,
+   "utilisation_factor": {
+    "depot": 0.6,
+    "interchange": 0.3
+   }
+  },
+  "module": {
+   "efficiency_stc": 0.215,
+   "gamma_pdc_per_c": -0.0035,
+   "slant_length_m": 2.28,
+   "row_centre_height_m": 0.6,
+   "temperature_model": "open_rack_glass_polymer",
+   "iam_model": "physical"
+  },
+  "system": {
+   "dc_ac_ratio": 1.2,
+   "eta_inv_nom": 0.96,
+   "roof_albedo": 0.2,
+   "sky_model": "haydavies"
+  },
+  "losses": {
+   "soiling": 0.02,
+   "mismatch": 0.02,
+   "dc_wiring": 0.02,
+   "connections": 0.005,
+   "lid": 0.015,
+   "nameplate": 0.01
+  },
+  "layouts": {
+   "low_tilt": {
+    "tilt_deg": 10,
+    "azimuth_deg": 180
+   },
+   "tilted": {
+    "tilt_deg": 20,
+    "azimuth_deg": 180
+   }
+  },
+  "row_spacing": {
+   "design_declination_deg": -23.44,
+   "design_hour_angle_deg": 60,
+   "max_gcr": 0.85
+  },
+  "pvgis": {
+   "api_base": "https://re.jrc.ec.europa.eu/api/v5_3",
+   "raddatabase": "PVGIS-ERA5",
+   "usehorizon": 1,
+   "pvcalc": {
+    "layout": "low_tilt",
+    "mountingplace": "free",
+    "pvtechchoice": "crystSi"
+   }
+  },
+  "carbon": {
+   "ses_edition": 2026,
+   "factor_year": 2025,
+   "grid_emission_factor_kg_per_kwh": 0.404,
+   "build_margin_kg_per_kwh": 0.389
+  },
+  "reference": {
+   "seris_2020": {
+    "long_term_ghi_kwh_m2": 1644,
+    "pr_bas_2020": 0.79,
+    "yield_bas_2020_kwh_kwp": 1300,
+    "pr_acc_2020": 0.82,
+    "yield_acc_2020_kwh_kwp": 1350,
+    "temperature_pr_loss": 0.07,
+    "solarnova_min_pr": 0.75
+   }
+  },
+  "economics": {
+   "capex_sgd_per_kwp": 1000,
+   "electricity_value_sgd_per_kwh": 0.2,
+   "om_fraction_of_capex": 0.01,
+   "insurance_fraction_of_capex": 0.005,
+   "opex_inflation": 0.017,
+   "discount_rate": 0.05,
+   "lifetime_years": 25,
+   "degradation_per_year": 0.008,
+   "seris_lcoe_2019_large_rooftop_sgd_per_kwh": 0.0757,
+   "seris_pr_start": 0.78
+  },
+  "sensitivity": {
+   "layout": "low_tilt",
+   "cases": {
+    "tilt_deg": [
+     5,
+     15
+    ],
+    "module_efficiency": [
+     0.195,
+     0.23
+    ],
+    "soiling": [
+     0.01,
+     0.05
+    ],
+    "utilisation_scale": [
+     0.75,
+     1.25
+    ]
+   }
+  },
+  "assumption_sources": {
+   "geometry.edge_setback_m": "[A]",
+   "geometry.min_continuous_area_m2": "[SERIS-2020] p.19, criterion (c)",
+   "geometry.utilisation_factor.depot": "[SERIS-2020] Table 5.1, Industrial",
+   "geometry.utilisation_factor.interchange": "[SERIS-2020] Table 5.1, Others",
+   "module.efficiency_stc": "[A]",
+   "module.gamma_pdc_per_c": "[A], inside [SERIS-2020] Table 5.5 range",
+   "module.slant_length_m": "[A]",
+   "module.row_centre_height_m": "[A]",
+   "module.temperature_model": "[SAPM] parameters in pvlib",
+   "system.dc_ac_ratio": "[A]",
+   "system.eta_inv_nom": "[PVWATTS] pvlib default",
+   "system.roof_albedo": "[A]",
+   "losses.soiling": "[PVWATTS] default",
+   "losses.mismatch": "[PVWATTS] default",
+   "losses.dc_wiring": "[PVWATTS] default (wiring)",
+   "losses.connections": "[PVWATTS] default",
+   "losses.lid": "[PVWATTS] default",
+   "losses.nameplate": "[PVWATTS] default",
+   "layouts.low_tilt.tilt_deg": "[A]",
+   "layouts.tilted.tilt_deg": "[A]",
+   "row_spacing.design_hour_angle_deg": "[A]",
+   "row_spacing.max_gcr": "[A]",
+   "carbon.grid_emission_factor_kg_per_kwh": "[EMA-SES-2026] GEF",
+   "carbon.build_margin_kg_per_kwh": "[EMA-SES-2026] BM",
+   "economics.capex_sgd_per_kwp": "[A] illustrative placeholder",
+   "economics.electricity_value_sgd_per_kwh": "[A] illustrative placeholder",
+   "economics.om_fraction_of_capex": "[SERIS-2020] Table B.1",
+   "economics.insurance_fraction_of_capex": "[SERIS-2020] Table B.1",
+   "economics.opex_inflation": "[SERIS-2020] Table B.1",
+   "economics.discount_rate": "[SERIS-2020] p.39",
+   "economics.lifetime_years": "[SERIS-2020] Table B.1",
+   "economics.degradation_per_year": "[SERIS-2020] Table B.1"
+  },
+  "attribution": {
+   "osm": "© OpenStreetMap contributors",
+   "pvgis": "PVGIS © European Communities, 2001-2026",
+   "copernicus": "Contains modified Copernicus Climate Change Service information [2026] (ERA5, via PVGIS). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."
+  }
+ }
+}

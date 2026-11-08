@@ -1,0 +1,132 @@
+{
+ "portfolio": {
+  "low_tilt": {
+   "n_sites": 8,
+   "usable_m2": 45240.024615,
+   "footprint_m2": 87241.026627,
+   "module_area_m2": 38454.020922,
+   "kwp": 8267.614498,
+   "mwp": 8.267614,
+   "annual_mwh": 11607.340948,
+   "annual_gwh": 11.607341,
+   "specific_yield_kwh_kwp": 1403.952851,
+   "pr": 0.790857,
+   "avoided_tco2": 4689.365743,
+   "avoided_tco2_build_margin": 4515.255629,
+   "kwp_weighted_ghi_kwh_m2": 1779.735306,
+   "monthly_mwh": [
+    1025.465168,
+    968.436986,
+    1093.636646,
+    1012.333442,
+    938.454826,
+    871.498899,
+    938.537344,
+    995.350366,
+    945.292491,
+    1088.651804,
+    873.397143,
+    856.285835
+   ],
+   "min_specific_yield": 1365.909455,
+   "max_specific_yield": 1431.280474,
+   "min_pr": 0.785695,
+   "max_pr": 0.792111,
+   "gcr_min": 0.85,
+   "gcr_max": 0.85,
+   "losses": {
+    "rows": 0.011146,
+    "iam": 0.028436,
+    "soiling": 0.019208,
+    "temperature": 0.055815,
+    "mismatch": 0.017708,
+    "dc_wiring": 0.017354,
+    "module_other": 0.025277,
+    "inverter": 0.034199
+   }
+  },
+  "tilted": {
+   "n_sites": 8,
+   "usable_m2": 45240.024615,
+   "footprint_m2": 87241.026627,
+   "module_area_m2": 36171.30966,
+   "kwp": 7776.831577,
+   "mwp": 7.776832,
+   "annual_mwh": 10335.960042,
+   "annual_gwh": 10.33596,
+   "specific_yield_kwh_kwp": 1329.070836,
+   "pr": 0.777129,
+   "avoided_tco2": 4175.727857,
+   "avoided_tco2_build_margin": 4020.688456,
+   "kwp_weighted_ghi_kwh_m2": 1779.737714,
+   "monthly_mwh": [
+    976.768981,
+    905.097268,
+    986.624928,
+    877.465587,
+    782.400901,
+    710.917928,
+    769.393645,
+    845.159877,
+    840.874155,
+    1006.937768,
+    822.024252,
+    812.294752
+   ],
+   "min_specific_yield": 1293.312571,
+   "max_specific_yield": 1353.40952,
+   "min_pr": 0.772069,
+   "max_pr": 0.778538,
+   "gcr_min": 0.799183,
+   "gcr_max": 0.799726,
+   "losses": {
+    "rows": 0.028761,
+    "iam": 0.029193,
+    "soiling": 0.018841,
+    "temperature": 0.052777,
+    "mismatch": 0.017409,
+    "dc_wiring": 0.01706,
+    "module_other": 0.02485,
+    "inverter": 0.033981
+   }
+  }
+ },
+ "crosscheck": {
+  "pvgis_mean_yield_diff_pct": 0.51304,
+  "pvgis_min_yield_diff_pct": -0.511661,
+  "pvgis_max_yield_diff_pct": 2.456795,
+  "pvgis_mean_poa_diff_pct": -1.609806,
+  "pvgis_mean_pr": 0.778815,
+  "model_isolated_mean_pr": 0.795618,
+  "pvgis_mean_temp_irradiance_loss_pct": 9.305,
+  "model_isolated_mean_temperature_loss_pct": 5.673859,
+  "seris": {
+   "ghi_ratio_era5_to_seris": 1.082564,
+   "yield_vs_seris_bas_pct": 7.996373,
+   "yield_vs_seris_acc_pct": 3.996508,
+   "yield_rescaled_to_seris_ghi_kwh_kwp": 1296.877395,
+   "rescaled_vs_seris_bas_pct": -0.2402,
+   "ghi_excess_pct": 8.256406
+  }
+ },
+ "economics": {
+  "low_tilt": {
+   "capex_total_sgd": 8267614.498311,
+   "lcoe_sgd_per_kwh": 0.068087,
+   "simple_payback_years": 3.762361
+  },
+  "tilted": {
+   "capex_total_sgd": 7776831.576933,
+   "lcoe_sgd_per_kwh": 0.071923,
+   "simple_payback_years": 3.987016
+  },
+  "seris_implied_capex_sgd_per_kwp": 1015.494306,
+  "seris_yield_used_kwh_kwp": 1282.32
+ },
+ "sensitivity_base_mwh": 11607.340948,
+ "layout_comparison": {
+  "tilted_vs_low_kwp_pct": -5.93621,
+  "tilted_vs_low_yield_pct": -5.333656,
+  "tilted_vs_low_energy_pct": -10.953249
+ }
+}
