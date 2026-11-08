@@ -254,11 +254,11 @@ whole pipeline and compares it with `results/`, verifies the SHA-256 of every co
 this README from the template and `results/`, so editing any number here fails CI.
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
-25 deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer), one at a time, on a throw-away copy. The full suite (89 tests) caught
-**25 of 25**. Because the golden tests ("results unchanged",
+31 deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
+README renderer), one at a time, on a throw-away copy. The full suite (91 tests) caught
+**31 of 31**. Because the golden tests ("results unchanged",
 "README unchanged") catch almost any change, every mutant is also run against the physics and unit tests alone
-(79 tests), which caught **25 of 25**
+(81 tests), which caught **31 of 31**
 (missed: none; missed by every test: none).
 
 Those counts come after the tests were improved in response to earlier rounds, so they flatter the suite. As a
