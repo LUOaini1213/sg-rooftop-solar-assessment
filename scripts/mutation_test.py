@@ -201,9 +201,7 @@ def main() -> None:
     report["ids"] = [m["id"] for m in report["mutants"]]
     if args.tag:
         out = REPO / "results" / f"mutation_report_{args.tag}.json"
-        out.write_text(json.dumps(report, indent=1) + "
-", encoding="utf-8", newline="
-")
+        out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"report -> {out.relative_to(REPO)}")
     elif not args.only or args.bootstrap:  # a bootstrap report is flagged and fails the report test
         out = REPO / "results" / "mutation_report.json"

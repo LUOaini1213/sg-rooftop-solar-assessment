@@ -1,0 +1,89 @@
+{
+ "bootstrap": false,
+ "deselected_tests": [
+  "test_mutation_report_is_present_and_complete"
+ ],
+ "mutants": [
+  {
+   "id": "M26",
+   "file": "src/sgsolar/energy.py",
+   "bug": "sky-diffuse IAM uses the ground-diffuse factor",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 33 passed, 11 deselected in 3.19s",
+   "full_result": "1 failed, 33 passed, 11 deselected in 3.19s"
+  },
+  {
+   "id": "M27",
+   "file": "src/sgsolar/layout.py",
+   "bug": "row pitch multiplied instead of divided by GCR",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 61 passed, 11 deselected in 3.89s",
+   "full_result": "1 failed, 61 passed, 11 deselected in 3.89s"
+  },
+  {
+   "id": "M28",
+   "file": "src/sgsolar/geometry.py",
+   "bug": "edge setback ignored for the real roofs",
+   "compiled": true,
+   "killed_invariant": false,
+   "killed_full": true,
+   "invariant_result": "79 passed, 11 deselected in 9.30s",
+   "full_result": "1 failed, 54 passed, 1 deselected in 10.51s"
+  },
+  {
+   "id": "M29",
+   "file": "src/sgsolar/pipeline.py",
+   "bug": "PVGIS cross-check difference computed the wrong way round",
+   "compiled": true,
+   "killed_invariant": false,
+   "killed_full": true,
+   "invariant_result": "79 passed, 11 deselected in 7.46s",
+   "full_result": "1 failed, 57 passed, 1 deselected in 13.54s"
+  },
+  {
+   "id": "M30",
+   "file": "src/sgsolar/energy.py",
+   "bug": "wind cooling ignored in cell temperature",
+   "compiled": true,
+   "killed_invariant": false,
+   "killed_full": true,
+   "invariant_result": "79 passed, 11 deselected in 11.07s",
+   "full_result": "1 failed, 54 passed, 1 deselected in 9.86s"
+  },
+  {
+   "id": "M31",
+   "file": "src/sgsolar/economics.py",
+   "bug": "implied capex drops the capex term",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 16 passed, 11 deselected in 2.99s",
+   "full_result": "1 failed, 16 passed, 11 deselected in 2.99s"
+  }
+ ],
+ "baseline_tests": 89,
+ "invariant_tests": 79,
+ "baseline_passed": true,
+ "baseline_summary": "89 passed, 1 deselected in 7.80s",
+ "mutants_total": 6,
+ "killed_full": 6,
+ "killed_invariant": 3,
+ "survivors_full": [],
+ "survivors_invariant": [
+  "M28",
+  "M29",
+  "M30"
+ ],
+ "ids": [
+  "M26",
+  "M27",
+  "M28",
+  "M29",
+  "M30",
+  "M31"
+ ]
+}
