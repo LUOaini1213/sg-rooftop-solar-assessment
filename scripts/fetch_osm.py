@@ -1,7 +1,7 @@
 """Fetch roof outlines for the configured sites from OpenStreetMap (Overpass API).
 
 Network step; not run in CI. Writes only the derived polygons and the tags we
-use to ``data/osm/roofs.geojson`` (ODbL, see data/osm/README.md) and a
+use to ``data/osm/roofs.geojson`` (ODbL, see docs/sources.md) and a
 manifest with the retrieval time and SHA-256 hashes.
 
     python scripts/fetch_osm.py

@@ -77,6 +77,17 @@ def _clean(x) -> np.ndarray:
     return np.nan_to_num(np.asarray(x, dtype=float), nan=0.0, posinf=0.0, neginf=0.0).clip(min=0.0)
 
 
+def beam_normal(ghi: np.ndarray, dhi: np.ndarray, zenith: np.ndarray) -> np.ndarray:
+    """Beam normal irradiance from GHI = DHI + DNI cos(zenith), at the given sun position.
+
+    The TMY file's own DNI column satisfies this only with the sun at the full
+    hour (its nominal time stamp), while the irradiance is centred on the half
+    hour. Combining that column with the half-hour sun counts beam energy that
+    is not in the GHI, so the beam is derived here instead.
+    """
+    return _clean(pvlib.irradiance.dni(ghi, dhi, zenith))
+
+
 def simulate(
     weather: pd.DataFrame,
     sun: Sun,
@@ -88,7 +99,7 @@ def simulate(
     sysc, mod, loss = cfg["system"], cfg["module"], cfg["losses"]
     ghi = weather["ghi"].to_numpy(dtype=float)
     dhi = weather["dhi"].to_numpy(dtype=float)
-    dni = np.where(sun.zenith < 90.0, weather["dni"].to_numpy(dtype=float), 0.0)
+    dni = beam_normal(ghi, dhi, sun.zenith)
     albedo = float(sysc["roof_albedo"])
     sky = sysc["sky_model"]
 

@@ -25,6 +25,12 @@ comments in `config/assumptions.yaml` and the README assumptions table. All retr
 - The full request URL, location, radiation database (`PVGIS-ERA5`, years 2005–2023), the months PVGIS
   selected for each TMY, the `irradiance_time_offset` (0.5 h), and SHA-256 hashes are recorded per site in
   `data/pvgis/manifest.json`.
+- Beam irradiance: the PVGIS user manual says ERA5-based hourly values are hour averages centred on HH:30, although
+  the TMY time stamps read HH:00. In the committed files Gb(n) satisfies G(h) = Gd(h) + Gb(n) cos(zenith) only with
+  the sun at HH:00 (RMS residual under 0.4 W/m², against about 23 W/m² at HH:30). Used with the HH:30 sun it
+  adds 1.0–1.3% to the horizontal irradiation, so the model derives the beam from G(h) − Gd(h) at HH:30 and
+  does not use Gb(n). Manual:
+  https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/pvgis-user-manual_en
 - API documentation (parameter conventions, `aspect` 0 = south):
   https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/api-non-interactive-service_en
 - Terms: the PVGIS data download page says the data are free for public use if the source is acknowledged,

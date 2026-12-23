@@ -134,7 +134,7 @@ pvgis:
     mountingplace: free
     pvtechchoice: crystSi
     # PVGIS aspect convention: 0 = south. The PVGIS `loss` parameter is derived
-    # from the losses above plus (1 - eta_inv_nom); see sgsolar.crosscheck.
+    # from the losses above plus (1 - eta_inv_nom); see sgsolar.pvgis.
 
 # ---------------------------------------------------------------------------
 # Carbon [EMA-SES-2026]

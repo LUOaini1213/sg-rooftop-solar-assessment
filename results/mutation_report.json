@@ -11,8 +11,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 42 passed, 11 deselected in 3.32s",
-   "full_result": "1 failed, 42 passed, 11 deselected in 3.32s"
+   "invariant_result": "1 failed, 42 passed, 11 deselected in 2.14s",
+   "full_result": "1 failed, 42 passed, 11 deselected in 2.14s"
   },
   {
    "id": "M02",
@@ -21,8 +21,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 42 passed, 11 deselected in 3.45s",
-   "full_result": "1 failed, 42 passed, 11 deselected in 3.45s"
+   "invariant_result": "1 failed, 42 passed, 11 deselected in 1.91s",
+   "full_result": "1 failed, 42 passed, 11 deselected in 1.91s"
   },
   {
    "id": "M03",
@@ -31,8 +31,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 42 passed, 11 deselected in 3.60s",
-   "full_result": "1 failed, 42 passed, 11 deselected in 3.60s"
+   "invariant_result": "1 failed, 42 passed, 11 deselected in 1.85s",
+   "full_result": "1 failed, 42 passed, 11 deselected in 1.85s"
   },
   {
    "id": "M04",
@@ -41,8 +41,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 61 passed, 11 deselected in 3.36s",
-   "full_result": "1 failed, 61 passed, 11 deselected in 3.36s"
+   "invariant_result": "1 failed, 61 passed, 11 deselected in 2.10s",
+   "full_result": "1 failed, 61 passed, 11 deselected in 2.10s"
   },
   {
    "id": "M05",
@@ -51,8 +51,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 59 passed, 11 deselected in 3.67s",
-   "full_result": "1 failed, 59 passed, 11 deselected in 3.67s"
+   "invariant_result": "1 failed, 59 passed, 11 deselected in 2.46s",
+   "full_result": "1 failed, 59 passed, 11 deselected in 2.46s"
   },
   {
    "id": "M06",
@@ -61,8 +61,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 64 passed, 11 deselected in 4.34s",
-   "full_result": "1 failed, 64 passed, 11 deselected in 4.34s"
+   "invariant_result": "1 failed, 64 passed, 11 deselected in 2.66s",
+   "full_result": "1 failed, 64 passed, 11 deselected in 2.66s"
   },
   {
    "id": "M07",
@@ -71,8 +71,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 62 passed, 11 deselected in 4.26s",
-   "full_result": "1 failed, 62 passed, 11 deselected in 4.26s"
+   "invariant_result": "1 failed, 62 passed, 11 deselected in 2.47s",
+   "full_result": "1 failed, 62 passed, 11 deselected in 2.47s"
   },
   {
    "id": "M08",
@@ -81,8 +81,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 57 passed, 11 deselected in 4.16s",
-   "full_result": "1 failed, 57 passed, 11 deselected in 4.16s"
+   "invariant_result": "1 failed, 57 passed, 11 deselected in 2.33s",
+   "full_result": "1 failed, 57 passed, 11 deselected in 2.33s"
   },
   {
    "id": "M09",
@@ -91,8 +91,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 23 passed, 11 deselected in 3.30s",
-   "full_result": "1 failed, 23 passed, 11 deselected in 3.30s"
+   "invariant_result": "1 failed, 23 passed, 11 deselected in 1.47s",
+   "full_result": "1 failed, 23 passed, 11 deselected in 1.47s"
   },
   {
    "id": "M10",
@@ -101,8 +101,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 28 passed, 11 deselected in 4.30s",
-   "full_result": "1 failed, 28 passed, 11 deselected in 4.30s"
+   "invariant_result": "1 failed, 28 passed, 11 deselected in 1.57s",
+   "full_result": "1 failed, 28 passed, 11 deselected in 1.57s"
   },
   {
    "id": "M11",
@@ -111,8 +111,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 39 passed, 11 deselected in 3.26s",
-   "full_result": "1 failed, 39 passed, 11 deselected in 3.26s"
+   "invariant_result": "1 failed, 39 passed, 11 deselected in 1.80s",
+   "full_result": "1 failed, 39 passed, 11 deselected in 1.80s"
   },
   {
    "id": "M12",
@@ -121,8 +121,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 36 passed, 11 deselected in 3.65s",
-   "full_result": "1 failed, 36 passed, 11 deselected in 3.65s"
+   "invariant_result": "1 failed, 36 passed, 11 deselected in 1.63s",
+   "full_result": "1 failed, 36 passed, 11 deselected in 1.63s"
   },
   {
    "id": "M13",
@@ -131,8 +131,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 32 passed, 11 deselected in 3.39s",
-   "full_result": "1 failed, 32 passed, 11 deselected in 3.39s"
+   "invariant_result": "1 failed, 32 passed, 11 deselected in 1.58s",
+   "full_result": "1 failed, 32 passed, 11 deselected in 1.58s"
   },
   {
    "id": "M14",
@@ -141,8 +141,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 22 passed, 11 deselected in 2.53s",
-   "full_result": "1 failed, 22 passed, 11 deselected in 2.53s"
+   "invariant_result": "1 failed, 22 passed, 11 deselected in 1.33s",
+   "full_result": "1 failed, 22 passed, 11 deselected in 1.33s"
   },
   {
    "id": "M15",
@@ -151,8 +151,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 22 passed, 11 deselected in 2.84s",
-   "full_result": "1 failed, 22 passed, 11 deselected in 2.84s"
+   "invariant_result": "1 failed, 22 passed, 11 deselected in 0.98s",
+   "full_result": "1 failed, 22 passed, 11 deselected in 0.98s"
   },
   {
    "id": "M16",
@@ -161,8 +161,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 40 passed, 11 deselected in 4.23s",
-   "full_result": "1 failed, 40 passed, 11 deselected in 4.23s"
+   "invariant_result": "1 failed, 40 passed, 11 deselected in 1.55s",
+   "full_result": "1 failed, 40 passed, 11 deselected in 1.55s"
   },
   {
    "id": "M17",
@@ -171,8 +171,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 21 passed, 11 deselected in 2.80s",
-   "full_result": "1 failed, 21 passed, 11 deselected in 2.80s"
+   "invariant_result": "1 failed, 21 passed, 11 deselected in 1.22s",
+   "full_result": "1 failed, 21 passed, 11 deselected in 1.22s"
   },
   {
    "id": "M18",
@@ -181,8 +181,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 15 passed, 11 deselected in 2.09s",
-   "full_result": "1 failed, 15 passed, 11 deselected in 2.09s"
+   "invariant_result": "1 failed, 15 passed, 11 deselected in 1.14s",
+   "full_result": "1 failed, 15 passed, 11 deselected in 1.14s"
   },
   {
    "id": "M19",
@@ -191,8 +191,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 13 passed, 11 deselected in 2.89s",
-   "full_result": "1 failed, 13 passed, 11 deselected in 2.89s"
+   "invariant_result": "1 failed, 13 passed, 11 deselected in 1.13s",
+   "full_result": "1 failed, 13 passed, 11 deselected in 1.13s"
   },
   {
    "id": "M20",
@@ -201,8 +201,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 18 passed, 11 deselected in 4.24s",
-   "full_result": "1 failed, 18 passed, 11 deselected in 4.24s"
+   "invariant_result": "1 failed, 18 passed, 11 deselected in 1.32s",
+   "full_result": "1 failed, 18 passed, 11 deselected in 1.32s"
   },
   {
    "id": "M21",
@@ -211,8 +211,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 69 passed, 11 deselected in 13.84s",
-   "full_result": "1 failed, 69 passed, 11 deselected in 13.84s"
+   "invariant_result": "1 failed, 69 passed, 11 deselected in 6.08s",
+   "full_result": "1 failed, 69 passed, 11 deselected in 6.08s"
   },
   {
    "id": "M22",
@@ -221,8 +221,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 78 passed, 11 deselected in 13.15s",
-   "full_result": "1 failed, 78 passed, 11 deselected in 13.15s"
+   "invariant_result": "1 failed, 78 passed, 11 deselected in 6.21s",
+   "full_result": "1 failed, 78 passed, 11 deselected in 6.21s"
   },
   {
    "id": "M23",
@@ -231,8 +231,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 71 passed, 11 deselected in 12.56s",
-   "full_result": "1 failed, 71 passed, 11 deselected in 12.56s"
+   "invariant_result": "1 failed, 71 passed, 11 deselected in 5.77s",
+   "full_result": "1 failed, 71 passed, 11 deselected in 5.77s"
   },
   {
    "id": "M24",
@@ -241,8 +241,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 12 passed, 11 deselected in 3.62s",
-   "full_result": "1 failed, 12 passed, 11 deselected in 3.62s"
+   "invariant_result": "1 failed, 12 passed, 11 deselected in 1.26s",
+   "full_result": "1 failed, 12 passed, 11 deselected in 1.26s"
   },
   {
    "id": "M25",
@@ -251,8 +251,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 3 passed, 11 deselected in 3.26s",
-   "full_result": "1 failed, 3 passed, 11 deselected in 3.26s"
+   "invariant_result": "1 failed, 3 passed, 11 deselected in 2.04s",
+   "full_result": "1 failed, 3 passed, 11 deselected in 2.04s"
   },
   {
    "id": "M26",
@@ -261,8 +261,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 33 passed, 11 deselected in 5.55s",
-   "full_result": "1 failed, 33 passed, 11 deselected in 5.55s"
+   "invariant_result": "1 failed, 33 passed, 11 deselected in 3.09s",
+   "full_result": "1 failed, 33 passed, 11 deselected in 3.09s"
   },
   {
    "id": "M27",
@@ -271,8 +271,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 62 passed, 11 deselected in 4.44s",
-   "full_result": "1 failed, 62 passed, 11 deselected in 4.44s"
+   "invariant_result": "1 failed, 62 passed, 11 deselected in 3.24s",
+   "full_result": "1 failed, 62 passed, 11 deselected in 3.24s"
   },
   {
    "id": "M28",
@@ -281,8 +281,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 52 passed, 11 deselected in 3.62s",
-   "full_result": "1 failed, 52 passed, 11 deselected in 3.62s"
+   "invariant_result": "1 failed, 52 passed, 11 deselected in 3.53s",
+   "full_result": "1 failed, 52 passed, 11 deselected in 3.53s"
   },
   {
    "id": "M29",
@@ -291,8 +291,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 80 passed, 11 deselected in 10.50s",
-   "full_result": "1 failed, 80 passed, 11 deselected in 10.50s"
+   "invariant_result": "1 failed, 80 passed, 11 deselected in 7.61s",
+   "full_result": "1 failed, 80 passed, 11 deselected in 7.61s"
   },
   {
    "id": "M30",
@@ -301,8 +301,8 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 41 passed, 11 deselected in 5.08s",
-   "full_result": "1 failed, 41 passed, 11 deselected in 5.08s"
+   "invariant_result": "1 failed, 41 passed, 11 deselected in 2.84s",
+   "full_result": "1 failed, 41 passed, 11 deselected in 2.84s"
   },
   {
    "id": "M31",
@@ -311,17 +311,27 @@
    "compiled": true,
    "killed_invariant": true,
    "killed_full": true,
-   "invariant_result": "1 failed, 16 passed, 11 deselected in 3.74s",
-   "full_result": "1 failed, 16 passed, 11 deselected in 3.74s"
+   "invariant_result": "1 failed, 16 passed, 11 deselected in 2.10s",
+   "full_result": "1 failed, 16 passed, 11 deselected in 2.10s"
+  },
+  {
+   "id": "M32",
+   "file": "src/sgsolar/energy.py",
+   "bug": "TMY beam column (sun at the full hour) combined with the half-hour sun position",
+   "compiled": true,
+   "killed_invariant": true,
+   "killed_full": true,
+   "invariant_result": "1 failed, 81 passed, 11 deselected in 6.86s",
+   "full_result": "1 failed, 81 passed, 11 deselected in 6.86s"
   }
  ],
- "baseline_tests": 91,
- "invariant_tests": 81,
+ "baseline_tests": 92,
+ "invariant_tests": 82,
  "baseline_passed": true,
- "baseline_summary": "91 passed, 1 deselected in 8.89s",
- "mutants_total": 31,
- "killed_full": 31,
- "killed_invariant": 31,
+ "baseline_summary": "92 passed, 1 deselected in 7.24s",
+ "mutants_total": 32,
+ "killed_full": 32,
+ "killed_invariant": 32,
  "survivors_full": [],
  "survivors_invariant": [],
  "ids": [
@@ -355,6 +365,7 @@
   "M28",
   "M29",
   "M30",
-  "M31"
+  "M31",
+  "M32"
  ]
 }

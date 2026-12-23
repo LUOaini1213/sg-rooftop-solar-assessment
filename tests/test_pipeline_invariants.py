@@ -6,8 +6,9 @@ check relations that must hold whatever the inputs are.
 
 import pytest
 
-from sgsolar.energy import LOSS_ITEMS
+from sgsolar.energy import LOSS_ITEMS, simulate, sun_for
 from sgsolar.pipeline import assess
+from sgsolar.pvgis import load_manifest, load_tmy
 
 
 def test_energy_bounded_by_irradiation_area_efficiency(full_run, cfg):
@@ -112,3 +113,16 @@ def test_crosscheck_differences_are_model_relative_to_pvgis(full_run):
         assert r.yield_diff_pct == pytest.approx(100 * (r.model_yield_kwh_kwp / r.pvgis_yield_kwh_kwp - 1))
         assert r.poa_diff_pct == pytest.approx(100 * (r.model_poa_kwh_m2 / r.pvgis_poa_kwh_m2 - 1))
         assert r.pvgis_pr == pytest.approx(r.pvgis_yield_kwh_kwp / r.pvgis_poa_kwh_m2)
+
+
+def test_horizontal_plane_receives_exactly_the_horizontal_irradiation(cfg):
+    """On a flat, unshaded plane the in-plane irradiation must be the TMY's GHI.
+
+    Fails (about +1 %) if the TMY's DNI column, which PVGIS computes for the sun
+    at the full hour, is combined with the sun position at the half hour.
+    """
+    for sid, m in load_manifest()["sites"].items():
+        w, loc = load_tmy(sid), m["tmy"]["location"]
+        sun = sun_for(w, m["lat"], m["lon"], loc["elevation"], loc["irradiance_time_offset"])
+        flat = simulate(w, sun, 0.0, 180.0, cfg, None)
+        assert flat.stages_kwh_per_kwp["reference"] == pytest.approx(flat.ghi_kwh_m2, rel=2e-3), sid

@@ -128,7 +128,7 @@ def _tracked_text_files():
 
 
 def test_no_absolute_local_paths_or_secrets_in_tracked_files():
-    patterns = [r"[A-Za-z]:\\Users", r"[A-Za-z]:/Users", r"/home/[a-z]", r"/Users/[A-Za-z]",
+    patterns = [r"[A-Za-z]:\\{1,2}Users", r"[A-Za-z]:/Users", r"/home/[a-z]", r"/Users/[A-Za-z]",
                 r"(?i)api[_-]?key\s*[:=]", r"(?i)password\s*[:=]", r"ghp_[A-Za-z0-9]{20}"]
     for p in _tracked_text_files():
         if not p.exists() or p.name == "test_data_and_docs.py":
