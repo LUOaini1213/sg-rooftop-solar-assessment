@@ -26,8 +26,8 @@ avoiding about **4,636 t CO₂/yr** at EMA's
 
 **Main limits.** Capacity and energy scale one-for-one with an assumed usable share of each roof
 (60% for depots, 30% for interchanges, city-wide averages from SERIS); no roof was surveyed and
-any PV already installed is unknown. The irradiation data is +8.3% against SERIS's long-term ground value, so the
-yields are probably on the high side. The prices behind the payback figure are placeholders.
+any PV already installed is unknown. The irradiation data is 8.3% above SERIS's long-term ground value, so the
+yields are probably on the high side. The prices behind the cost and payback figures further down are placeholders.
 
 | Site | Footprint (m²) | Usable (m²) | Capacity (kWp) | Energy (MWh/yr) | Specific yield (kWh/kWp) | PR | Avoided CO₂ (t/yr) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -85,9 +85,9 @@ temperature plus low irradiance), so its PR is higher (0.796 vs
 and 1,300–1,350 kWh/kWp,
 based on a long-term horizontal irradiation of 1,644 kWh/m²
 (NEA, Changi). This model's PR (0.791) sits inside that band, but its specific
-yield is +6.8% above the lower SERIS figure because the
+yield is 6.8% above the lower SERIS figure because the
 PVGIS typical-year irradiation at these sites (1,780 kWh/m²,
-capacity-weighted) is +8.3% higher than the SERIS long-term value.
+capacity-weighted) is 8.3% higher than the SERIS long-term value.
 Rescaled to the SERIS irradiation, the yield would be
 1,282 kWh/kWp
 (-1.4% vs SERIS). So the gap in specific yield comes mainly
@@ -226,8 +226,8 @@ choices; other tags are explained, with URLs and retrieval dates, in [`docs/sour
 
 - OpenStreetMap outlines are not roof plans: roof slope and material, plant rooms, skylights, structural
   capacity, access, ownership and any **existing PV** are unknown. Some of these roofs may already carry panels.
-- The SERIS utilisation factors are city-wide averages by building type and may already include setbacks and row
-  spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
+- The SERIS utilisation factors are city-wide averages by building type. SERIS heads the column "Typical roof PV
+  coverage ratio", so they may already include setbacks and row spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
 - The PVGIS irradiance comes from a coarse-grid reanalysis and is higher than the ground-based long-term value
   SERIS uses (see cross-checks). A typical year hides year-to-year variation.
 - Differences in specific yield between sites are not a ranking of sites: PVGIS picks different calendar years for
@@ -267,7 +267,8 @@ this README from the template and `results/`, so editing any number here fails C
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
 32 deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer), one at a time, on a throw-away copy. The full suite (92 tests) caught
+README renderer), one at a time, on a throw-away copy. The full suite (92 tests,
+without the one that checks the mutation report itself) caught
 **32 of 32**. Because the golden tests ("results unchanged",
 "README unchanged") catch almost any change, every mutant is also run against the physics and unit tests alone
 (82 tests), which caught **32 of 32**

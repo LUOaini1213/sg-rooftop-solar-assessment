@@ -26,8 +26,8 @@ avoiding about **{{summary.portfolio.low_tilt.avoided_tco2 | ,.0f}} t CO₂/yr**
 
 **Main limits.** Capacity and energy scale one-for-one with an assumed usable share of each roof
 ({{config.geometry.utilisation_factor.depot | .0%}} for depots, {{config.geometry.utilisation_factor.interchange | .0%}} for interchanges, city-wide averages from SERIS); no roof was surveyed and
-any PV already installed is unknown. The irradiation data is {{summary.crosscheck.seris.ghi_excess_pct | +.1f}}% against SERIS's long-term ground value, so the
-yields are probably on the high side. The prices behind the payback figure are placeholders.
+any PV already installed is unknown. The irradiation data is {{summary.crosscheck.seris.ghi_excess_pct | .1f}}% above SERIS's long-term ground value, so the
+yields are probably on the high side. The prices behind the cost and payback figures further down are placeholders.
 
 {{table:sites}}
 
@@ -63,9 +63,9 @@ temperature plus low irradiance), so its PR is higher ({{summary.crosscheck.mode
 and {{config.reference.seris_2020.yield_bas_2020_kwh_kwp | ,d}}–{{config.reference.seris_2020.yield_acc_2020_kwh_kwp | ,d}} kWh/kWp,
 based on a long-term horizontal irradiation of {{config.reference.seris_2020.long_term_ghi_kwh_m2 | ,d}} kWh/m²
 (NEA, Changi). This model's PR ({{summary.portfolio.low_tilt.pr | .3f}}) sits inside that band, but its specific
-yield is {{summary.crosscheck.seris.yield_vs_seris_bas_pct | +.1f}}% above the lower SERIS figure because the
+yield is {{summary.crosscheck.seris.yield_vs_seris_bas_pct | .1f}}% above the lower SERIS figure because the
 PVGIS typical-year irradiation at these sites ({{summary.portfolio.low_tilt.kwp_weighted_ghi_kwh_m2 | ,.0f}} kWh/m²,
-capacity-weighted) is {{summary.crosscheck.seris.ghi_excess_pct | +.1f}}% higher than the SERIS long-term value.
+capacity-weighted) is {{summary.crosscheck.seris.ghi_excess_pct | .1f}}% higher than the SERIS long-term value.
 Rescaled to the SERIS irradiation, the yield would be
 {{summary.crosscheck.seris.yield_rescaled_to_seris_ghi_kwh_kwp | ,.0f}} kWh/kWp
 ({{summary.crosscheck.seris.rescaled_vs_seris_bas_pct | +.1f}}% vs SERIS). So the gap in specific yield comes mainly
@@ -154,8 +154,8 @@ choices; other tags are explained, with URLs and retrieval dates, in [`docs/sour
 
 - OpenStreetMap outlines are not roof plans: roof slope and material, plant rooms, skylights, structural
   capacity, access, ownership and any **existing PV** are unknown. Some of these roofs may already carry panels.
-- The SERIS utilisation factors are city-wide averages by building type and may already include setbacks and row
-  spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
+- The SERIS utilisation factors are city-wide averages by building type. SERIS heads the column "Typical roof PV
+  coverage ratio", so they may already include setbacks and row spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
 - The PVGIS irradiance comes from a coarse-grid reanalysis and is higher than the ground-based long-term value
   SERIS uses (see cross-checks). A typical year hides year-to-year variation.
 - Differences in specific yield between sites are not a ranking of sites: PVGIS picks different calendar years for
@@ -195,7 +195,8 @@ this README from the template and `results/`, so editing any number here fails C
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
 {{mutation.mutants_total}} deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer), one at a time, on a throw-away copy. The full suite ({{mutation.baseline_tests}} tests) caught
+README renderer), one at a time, on a throw-away copy. The full suite ({{mutation.baseline_tests}} tests,
+without the one that checks the mutation report itself) caught
 **{{mutation.killed_full}} of {{mutation.mutants_total}}**. Because the golden tests ("results unchanged",
 "README unchanged") catch almost any change, every mutant is also run against the physics and unit tests alone
 ({{mutation.invariant_tests}} tests), which caught **{{mutation.killed_invariant}} of {{mutation.mutants_total}}**
