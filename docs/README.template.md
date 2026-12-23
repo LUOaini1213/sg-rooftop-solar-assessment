@@ -24,6 +24,11 @@ Low-tilt layout (`low_tilt`: {{config.layouts.low_tilt.tilt_deg}}° tilt, facing
 avoiding about **{{summary.portfolio.low_tilt.avoided_tco2 | ,.0f}} t CO₂/yr** at EMA's
 {{config.carbon.factor_year}} grid emission factor.
 
+**Main limits.** Capacity and energy scale one-for-one with an assumed usable share of each roof
+({{config.geometry.utilisation_factor.depot | .0%}} for depots, {{config.geometry.utilisation_factor.interchange | .0%}} for interchanges, city-wide averages from SERIS); no roof was surveyed and
+any PV already installed is unknown. The irradiation data is {{summary.crosscheck.seris.ghi_excess_pct | .1f}}% above SERIS's long-term ground value, so the
+yields are probably on the high side. The prices behind the cost and payback figures further down are placeholders.
+
 {{table:sites}}
 
 Source: [`results/sites.csv`](results/sites.csv) (rows with `layout = low_tilt`) and
@@ -38,7 +43,7 @@ and the tilt itself lowers the specific yield ({{summary.layout_comparison.tilte
 
 ## Cross-checks
 
-**Against PVGIS PVcalc** (same coordinates, {{config.layouts.low_tilt.tilt_deg}}° tilt, free-standing rack, PVGIS
+**Against PVGIS PVcalc** (same PVGIS-ERA5 irradiance source, so this checks the PV model and not the solar resource; same coordinates, {{config.layouts.low_tilt.tilt_deg}}° tilt, free-standing rack, PVGIS
 `loss` = {{provenance.pvgis.pvcalc_loss_pct | .2f}}% derived from this model's non-weather losses, PVGIS averages
 {{provenance.pvgis.year_min}}–{{provenance.pvgis.year_max}}). The comparison uses an isolated row (no row-to-row
 effects) so that both tools see the same geometry. Mean difference in specific yield:
@@ -58,13 +63,13 @@ temperature plus low irradiance), so its PR is higher ({{summary.crosscheck.mode
 and {{config.reference.seris_2020.yield_bas_2020_kwh_kwp | ,d}}–{{config.reference.seris_2020.yield_acc_2020_kwh_kwp | ,d}} kWh/kWp,
 based on a long-term horizontal irradiation of {{config.reference.seris_2020.long_term_ghi_kwh_m2 | ,d}} kWh/m²
 (NEA, Changi). This model's PR ({{summary.portfolio.low_tilt.pr | .3f}}) sits inside that band, but its specific
-yield is {{summary.crosscheck.seris.yield_vs_seris_bas_pct | +.1f}}% above the lower SERIS figure because the
+yield is {{summary.crosscheck.seris.yield_vs_seris_bas_pct | .1f}}% above the lower SERIS figure because the
 PVGIS typical-year irradiation at these sites ({{summary.portfolio.low_tilt.kwp_weighted_ghi_kwh_m2 | ,.0f}} kWh/m²,
-capacity-weighted) is {{summary.crosscheck.seris.ghi_excess_pct | +.1f}}% higher than the SERIS long-term value.
+capacity-weighted) is {{summary.crosscheck.seris.ghi_excess_pct | .1f}}% higher than the SERIS long-term value.
 Rescaled to the SERIS irradiation, the yield would be
 {{summary.crosscheck.seris.yield_rescaled_to_seris_ghi_kwh_kwp | ,.0f}} kWh/kWp
-({{summary.crosscheck.seris.rescaled_vs_seris_bas_pct | +.1f}}% vs SERIS). The irradiance dataset, not the PV model,
-is therefore the largest single uncertainty in the absolute numbers.
+({{summary.crosscheck.seris.rescaled_vs_seris_bas_pct | +.1f}}% vs SERIS). So the gap in specific yield comes mainly
+from the irradiance dataset, not the PV model. For total energy the usable roof share matters more (see Sensitivity).
 
 ## Loss breakdown
 
@@ -128,7 +133,9 @@ inverter warranty costs, so it is approximate).
   module efficiency ({{config.module.efficiency_stc | .1%}}) × one kW/m².
 - **Weather.** PVGIS {{provenance.pvgis.version}} typical meteorological year ({{provenance.pvgis.database}},
   built from {{provenance.pvgis.year_min}}–{{provenance.pvgis.year_max}}) at each roof centroid; hourly values
-  are evaluated at the half hour, as PVGIS's `irradiance_time_offset` indicates.
+  are evaluated at the half hour, as PVGIS's `irradiance_time_offset` indicates. Beam irradiance is derived from
+  global minus diffuse at that same sun position; the file's own beam column fits only the sun at the full hour
+  ([details](docs/sources.md)).
 - **Energy (pvlib {{provenance.packages.pvlib}}).** Hay–Davies transposition; pvlib's infinite-sheds model for
   row-to-row shading and sky/ground view; physical IAM; SAPM cell temperature (open rack); PVWatts DC model with
   γ = {{config.module.gamma_pdc_per_c}} /°C; PVWatts fixed losses; PVWatts inverter with DC/AC ratio
@@ -147,10 +154,15 @@ choices; other tags are explained, with URLs and retrieval dates, in [`docs/sour
 
 - OpenStreetMap outlines are not roof plans: roof slope and material, plant rooms, skylights, structural
   capacity, access, ownership and any **existing PV** are unknown. Some of these roofs may already carry panels.
-- The SERIS utilisation factors are city-wide averages by building type and may already include setbacks and row
-  spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
+- The SERIS utilisation factors are city-wide averages by building type. SERIS heads the column "Typical roof PV
+  coverage ratio", so they may already include setbacks and row spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
 - The PVGIS irradiance comes from a coarse-grid reanalysis and is higher than the ground-based long-term value
   SERIS uses (see cross-checks). A typical year hides year-to-year variation.
+- Differences in specific yield between sites are not a ranking of sites: PVGIS picks different calendar years for
+  each grid cell, and its multi-year figures for the same sites are much closer together.
+- Open-rack cooling is assumed, the most favourable SAPM set for output; modules mounted close to the roof would run
+  hotter and yield less. This is not in the sensitivity table. Row shading is counted by shaded area, without the
+  extra electrical loss of partly shaded strings.
 - Not modelled: parapets, neighbouring buildings and trees, spectral effects, downtime/availability, ageing in the
   annual figures (degradation enters only the LCOE), and soiling specific to bus exhaust (the sensitivity covers a
   wider soiling range).
@@ -183,7 +195,8 @@ this README from the template and `results/`, so editing any number here fails C
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
 {{mutation.mutants_total}} deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer), one at a time, on a throw-away copy. The full suite ({{mutation.baseline_tests}} tests) caught
+README renderer), one at a time, on a throw-away copy. The full suite ({{mutation.baseline_tests}} tests,
+without the one that checks the mutation report itself) caught
 **{{mutation.killed_full}} of {{mutation.mutants_total}}**. Because the golden tests ("results unchanged",
 "README unchanged") catch almost any change, every mutant is also run against the physics and unit tests alone
 ({{mutation.invariant_tests}} tests), which caught **{{mutation.killed_invariant}} of {{mutation.mutants_total}}**
@@ -211,4 +224,5 @@ Retrieval date for all external data: {{provenance.retrieval_date}}. Full citati
 ## Licence
 
 Code and documentation: [MIT](LICENSE). The OpenStreetMap-derived file `data/osm/roofs.geojson` is under the
-ODbL; PVGIS-derived files keep the PVGIS and Copernicus attribution above.
+ODbL; PVGIS-derived files keep the PVGIS and Copernicus attribution above
+(see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).

@@ -103,6 +103,9 @@ MUTANTS = [
      '0.0 * weather["wind_speed"].to_numpy(dtype=float), **tparams', "wind cooling ignored in cell temperature"),
     ("M31", "src/sgsolar/economics.py", "return lcoe_sgd_per_kwh * energy / (1 + opex)",
      "return lcoe_sgd_per_kwh * energy / opex", "implied capex drops the capex term"),
+    ("M32", "src/sgsolar/energy.py", "dni = beam_normal(ghi, dhi, sun.zenith)",
+     'dni = np.where(sun.zenith < 90.0, weather["dni"].to_numpy(dtype=float), 0.0)',
+     "TMY beam column (sun at the full hour) combined with the half-hour sun position"),
 ]
 
 

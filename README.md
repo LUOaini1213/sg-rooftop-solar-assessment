@@ -19,74 +19,79 @@ every number in this README is generated from files in [`results/`](results/).
 
 Low-tilt layout (`low_tilt`: 10° tilt, facing south): about
 **8.3 MWp** on 8 roofs, producing
-**11.6 GWh/yr** at a portfolio specific yield of
-**1,404 kWh/kWp** (PR 0.791),
-avoiding about **4,689 t CO₂/yr** at EMA's
+**11.5 GWh/yr** at a portfolio specific yield of
+**1,388 kWh/kWp** (PR 0.791),
+avoiding about **4,636 t CO₂/yr** at EMA's
 2025 grid emission factor.
+
+**Main limits.** Capacity and energy scale one-for-one with an assumed usable share of each roof
+(60% for depots, 30% for interchanges, city-wide averages from SERIS); no roof was surveyed and
+any PV already installed is unknown. The irradiation data is 8.3% above SERIS's long-term ground value, so the
+yields are probably on the high side. The prices behind the cost and payback figures further down are placeholders.
 
 | Site | Footprint (m²) | Usable (m²) | Capacity (kWp) | Energy (MWh/yr) | Specific yield (kWh/kWp) | PR | Avoided CO₂ (t/yr) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bulim Bus Depot (main building) | 14,814 | 8,175 | 1,494 | 2,138 | 1,431 | 0.791 | 864 |
-| Ulu Pandan Bus Depot (main building) | 14,578 | 8,195 | 1,498 | 2,099 | 1,402 | 0.791 | 848 |
-| Seletar Bus Depot (main building) | 16,374 | 9,363 | 1,711 | 2,370 | 1,385 | 0.791 | 957 |
-| Soon Lee Bus Depot | 21,093 | 12,114 | 2,214 | 3,121 | 1,410 | 0.791 | 1,261 |
-| Bedok North Bus Depot (main building) | 8,014 | 4,300 | 786 | 1,097 | 1,396 | 0.792 | 443 |
-| Tampines North Bus Interchange | 4,981 | 1,274 | 233 | 325 | 1,395 | 0.792 | 131 |
-| Yio Chu Kang Bus Interchange | 3,538 | 905 | 165 | 229 | 1,385 | 0.791 | 93 |
-| Punggol Bus Interchange | 3,849 | 913 | 167 | 228 | 1,366 | 0.786 | 92 |
-| **Total / portfolio** | **87,241** | **45,240** | **8,268** | **11,607** | **1,404** | **0.791** | **4,689** |
+| Bulim Bus Depot (main building) | 14,814 | 8,175 | 1,494 | 2,116 | 1,416 | 0.791 | 855 |
+| Ulu Pandan Bus Depot (main building) | 14,578 | 8,195 | 1,498 | 2,076 | 1,386 | 0.790 | 839 |
+| Seletar Bus Depot (main building) | 16,374 | 9,363 | 1,711 | 2,340 | 1,368 | 0.791 | 945 |
+| Soon Lee Bus Depot | 21,093 | 12,114 | 2,214 | 3,086 | 1,394 | 0.791 | 1,247 |
+| Bedok North Bus Depot (main building) | 8,014 | 4,300 | 786 | 1,084 | 1,380 | 0.792 | 438 |
+| Tampines North Bus Interchange | 4,981 | 1,274 | 233 | 321 | 1,380 | 0.792 | 130 |
+| Yio Chu Kang Bus Interchange | 3,538 | 905 | 165 | 226 | 1,368 | 0.791 | 91 |
+| Punggol Bus Interchange | 3,849 | 913 | 167 | 225 | 1,348 | 0.786 | 91 |
+| **Total / portfolio** | **87,241** | **45,240** | **8,268** | **11,474** | **1,388** | **0.791** | **4,636** |
 
 Source: [`results/sites.csv`](results/sites.csv) (rows with `layout = low_tilt`) and
 [`results/summary.json`](results/summary.json). Capacity is DC nameplate; energy is AC at the inverter output.
 
 **Low tilt vs steeper tilt.** Near the equator the sun is high all year, so the steeper layout loses on both counts:
 the row-spacing rule lowers the ground coverage ratio (capacity -5.9%)
-and the tilt itself lowers the specific yield (-5.3%), for
+and the tilt itself lowers the specific yield (-5.4%), for
 -11.0% energy overall.
 
 | Layout | Tilt (deg) | GCR | Capacity (kWp) | Energy (MWh/yr) | Specific yield (kWh/kWp) | PR |
 |---|---:|---:|---:|---:|---:|---:|
-| `low_tilt` | 10 | 0.85 | 8,268 | 11,607 | 1,404 | 0.791 |
-| `tilted` | 20 | 0.80 | 7,777 | 10,336 | 1,329 | 0.777 |
+| `low_tilt` | 10 | 0.85 | 8,268 | 11,474 | 1,388 | 0.791 |
+| `tilted` | 20 | 0.80 | 7,777 | 10,213 | 1,313 | 0.777 |
 
 ## Cross-checks
 
-**Against PVGIS PVcalc** (same coordinates, 10° tilt, free-standing rack, PVGIS
+**Against PVGIS PVcalc** (same PVGIS-ERA5 irradiance source, so this checks the PV model and not the solar resource; same coordinates, 10° tilt, free-standing rack, PVGIS
 `loss` = 12.33% derived from this model's non-weather losses, PVGIS averages
 2005–2023). The comparison uses an isolated row (no row-to-row
 effects) so that both tools see the same geometry. Mean difference in specific yield:
-**+0.5%** (site range
--0.5% to +2.5%).
+**-0.6%** (site range
+-1.8% to +1.4%).
 The close match partly comes from differences that cancel: this model's in-plane irradiation differs from
-PVGIS's by -1.6% on average (typical-year file vs PVGIS's
-multi-year mean), but it loses less to heat (5.7%
+PVGIS's by -2.8% on average (typical-year file vs PVGIS's
+multi-year mean), but it loses less to heat (5.6%
 with the SAPM open-rack model vs PVGIS's 9.3% for
 temperature plus low irradiance), so its PR is higher (0.796 vs
 0.779).
 
 | Site | This model (kWh/kWp) | PVGIS PVcalc (kWh/kWp) | Yield diff (%) | In-plane irradiation diff (%) | Temperature loss, model (%) | Temperature + low-light loss, PVGIS (%) |
 |---|---:|---:|---:|---:|---:|---:|
-| Bulim Bus Depot (main building) | 1,440 | 1,405 | +2.5 | +0.3 | 5.7 | 9.3 |
-| Ulu Pandan Bus Depot (main building) | 1,411 | 1,395 | +1.2 | -1.0 | 5.7 | 9.3 |
-| Seletar Bus Depot (main building) | 1,394 | 1,397 | -0.2 | -2.3 | 5.6 | 9.2 |
-| Soon Lee Bus Depot | 1,419 | 1,408 | +0.8 | -1.2 | 5.7 | 9.2 |
-| Bedok North Bus Depot (main building) | 1,405 | 1,400 | +0.4 | -1.6 | 5.5 | 9.0 |
-| Tampines North Bus Interchange | 1,404 | 1,400 | +0.3 | -1.7 | 5.5 | 9.0 |
-| Yio Chu Kang Bus Interchange | 1,394 | 1,397 | -0.2 | -2.3 | 5.6 | 9.2 |
-| Punggol Bus Interchange | 1,375 | 1,382 | -0.5 | -3.0 | 6.2 | 10.2 |
+| Bulim Bus Depot (main building) | 1,425 | 1,405 | +1.4 | -0.8 | 5.7 | 9.3 |
+| Ulu Pandan Bus Depot (main building) | 1,395 | 1,395 | +0.0 | -2.1 | 5.6 | 9.3 |
+| Seletar Bus Depot (main building) | 1,377 | 1,397 | -1.4 | -3.5 | 5.5 | 9.2 |
+| Soon Lee Bus Depot | 1,403 | 1,408 | -0.3 | -2.3 | 5.6 | 9.2 |
+| Bedok North Bus Depot (main building) | 1,389 | 1,400 | -0.8 | -2.8 | 5.5 | 9.0 |
+| Tampines North Bus Interchange | 1,389 | 1,400 | -0.8 | -2.8 | 5.5 | 9.0 |
+| Yio Chu Kang Bus Interchange | 1,377 | 1,397 | -1.4 | -3.5 | 5.5 | 9.2 |
+| Punggol Bus Interchange | 1,358 | 1,382 | -1.8 | -4.2 | 6.1 | 10.2 |
 
 **Against a published Singapore figure.** SERIS's *Update of the Solar PV Roadmap for Singapore*
 ([citation](docs/sources.md)) projects, for systems built in the base year of that report, PR 79%–82%
 and 1,300–1,350 kWh/kWp,
 based on a long-term horizontal irradiation of 1,644 kWh/m²
 (NEA, Changi). This model's PR (0.791) sits inside that band, but its specific
-yield is +8.0% above the lower SERIS figure because the
+yield is 6.8% above the lower SERIS figure because the
 PVGIS typical-year irradiation at these sites (1,780 kWh/m²,
-capacity-weighted) is +8.3% higher than the SERIS long-term value.
+capacity-weighted) is 8.3% higher than the SERIS long-term value.
 Rescaled to the SERIS irradiation, the yield would be
-1,297 kWh/kWp
-(-0.2% vs SERIS). The irradiance dataset, not the PV model,
-is therefore the largest single uncertainty in the absolute numbers.
+1,282 kWh/kWp
+(-1.4% vs SERIS). So the gap in specific yield comes mainly
+from the irradiance dataset, not the PV model. For total energy the usable roof share matters more (see Sensitivity).
 
 ## Loss breakdown
 
@@ -97,9 +102,9 @@ reports for Singapore (about 7% of PR).
 | Loss (share of reference yield, %) | `low_tilt` | `tilted` |
 |---|---:|---:|
 | Row-to-row shading and sky/ground view | 1.1 | 2.9 |
-| Reflection (angle of incidence) | 2.8 | 2.9 |
+| Reflection (angle of incidence) | 2.9 | 2.9 |
 | Soiling | 1.9 | 1.9 |
-| Temperature | 5.6 | 5.3 |
+| Temperature | 5.5 | 5.2 |
 | Module mismatch | 1.8 | 1.7 |
 | DC wiring | 1.7 | 1.7 |
 | Connections, LID, nameplate | 2.5 | 2.5 |
@@ -116,12 +121,12 @@ Portfolio AC energy, `low_tilt` layout, MWh per month (`portfolio.low_tilt.month
 
 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1,025 | 968 | 1,094 | 1,012 | 938 | 871 | 939 | 995 | 945 | 1,089 | 873 | 856 |
+| 1,008 | 956 | 1,079 | 1,003 | 929 | 865 | 929 | 987 | 940 | 1,071 | 860 | 847 |
 
 ## Sensitivity
 
 One parameter at a time, `low_tilt` layout, change in portfolio energy against the base case of
-11,607 MWh/yr ([`results/sensitivity.csv`](results/sensitivity.csv)). Tilt also
+11,474 MWh/yr ([`results/sensitivity.csv`](results/sensitivity.csv)). Tilt also
 changes the row pitch; efficiency and utilisation change capacity, not specific yield. Flatter modules gain a
 little in this model; the base tilt is an assumption, and how tilt affects rain run-off and soiling is not
 modelled.
@@ -130,16 +135,16 @@ modelled.
 |---|---:|---:|---:|---:|
 | Utilisation factor (scale) | 1 | 0.75 → -25.0% | 1.25 → +25.0% | 50.0 |
 | Module efficiency | 0.215 | 0.195 → -9.3% | 0.23 → +7.0% | 16.3 |
-| Tilt (deg) | 10 | 5 → +1.7% | 15 → -4.4% | 6.1 |
+| Tilt (deg) | 10 | 5 → +1.7% | 15 → -4.5% | 6.2 |
 | Soiling loss | 0.02 | 0.01 → +1.0% | 0.05 → -3.1% | 4.1 |
 
 ## Carbon and illustrative economics
 
 Avoided emissions = annual energy × EMA's Grid Emission Factor for 2025
 (0.404 kg CO₂/kWh, Singapore Energy Statistics
-2026): **4,689 t CO₂/yr** for the `low_tilt`
+2026): **4,636 t CO₂/yr** for the `low_tilt`
 layout. With EMA's build-margin factor (0.389 kg CO₂/kWh) it is
-4,515 t CO₂/yr. Both are CO₂ only, and neither is a
+4,464 t CO₂/yr. Both are CO₂ only, and neither is a
 measured marginal factor for the generation that solar would actually displace.
 
 **Illustrative only — the two prices below are placeholders, not quotes or tariffs.** With a capex of
@@ -147,7 +152,7 @@ SGD 1,000/kWp and SERIS's financial assumptions (O&M
 1.0% and insurance 0.5%
 of capex per year, 25 years, 0.8%/yr
 degradation, 5% discount rate), the `low_tilt` LCOE is
-SGD 0.068/kWh. At an assumed electricity value of
+SGD 0.069/kWh. At an assumed electricity value of
 SGD 0.20/kWh the simple payback is
 3.8 years. As a sanity check on the capex placeholder:
 inverting the same LCOE formula on SERIS's large-rooftop LCOE of SGD
@@ -167,7 +172,9 @@ inverter warranty costs, so it is approximate).
   module efficiency (21.5%) × one kW/m².
 - **Weather.** PVGIS 5.3 typical meteorological year (PVGIS-ERA5,
   built from 2005–2023) at each roof centroid; hourly values
-  are evaluated at the half hour, as PVGIS's `irradiance_time_offset` indicates.
+  are evaluated at the half hour, as PVGIS's `irradiance_time_offset` indicates. Beam irradiance is derived from
+  global minus diffuse at that same sun position; the file's own beam column fits only the sun at the full hour
+  ([details](docs/sources.md)).
 - **Energy (pvlib 0.16.1).** Hay–Davies transposition; pvlib's infinite-sheds model for
   row-to-row shading and sky/ground view; physical IAM; SAPM cell temperature (open rack); PVWatts DC model with
   γ = -0.0035 /°C; PVWatts fixed losses; PVWatts inverter with DC/AC ratio
@@ -219,10 +226,15 @@ choices; other tags are explained, with URLs and retrieval dates, in [`docs/sour
 
 - OpenStreetMap outlines are not roof plans: roof slope and material, plant rooms, skylights, structural
   capacity, access, ownership and any **existing PV** are unknown. Some of these roofs may already carry panels.
-- The SERIS utilisation factors are city-wide averages by building type and may already include setbacks and row
-  spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
+- The SERIS utilisation factors are city-wide averages by building type. SERIS heads the column "Typical roof PV
+  coverage ratio", so they may already include setbacks and row spacing; stacking them with the setback and the GCR makes the capacity estimate conservative.
 - The PVGIS irradiance comes from a coarse-grid reanalysis and is higher than the ground-based long-term value
   SERIS uses (see cross-checks). A typical year hides year-to-year variation.
+- Differences in specific yield between sites are not a ranking of sites: PVGIS picks different calendar years for
+  each grid cell, and its multi-year figures for the same sites are much closer together.
+- Open-rack cooling is assumed, the most favourable SAPM set for output; modules mounted close to the roof would run
+  hotter and yield less. This is not in the sensitivity table. Row shading is counted by shaded area, without the
+  extra electrical loss of partly shaded strings.
 - Not modelled: parapets, neighbouring buildings and trees, spectral effects, downtime/availability, ageing in the
   annual figures (degradation enters only the LCOE), and soiling specific to bus exhaust (the sensitivity covers a
   wider soiling range).
@@ -254,11 +266,12 @@ whole pipeline and compares it with `results/`, verifies the SHA-256 of every co
 this README from the template and `results/`, so editing any number here fails CI.
 
 The tests were themselves tested: [`scripts/mutation_test.py`](scripts/mutation_test.py) injects
-31 deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
-README renderer), one at a time, on a throw-away copy. The full suite (91 tests) caught
-**31 of 31**. Because the golden tests ("results unchanged",
+32 deliberate bugs into the code (geometry, layout, energy chain, economics, pipeline,
+README renderer), one at a time, on a throw-away copy. The full suite (92 tests,
+without the one that checks the mutation report itself) caught
+**32 of 32**. Because the golden tests ("results unchanged",
 "README unchanged") catch almost any change, every mutant is also run against the physics and unit tests alone
-(81 tests), which caught **31 of 31**
+(82 tests), which caught **32 of 32**
 (missed: none; missed by every test: none).
 
 Those counts come after the tests were improved in response to earlier rounds, so they flatter the suite. As a
@@ -283,4 +296,5 @@ Retrieval date for all external data: 2026-11-06. Full citations: [`docs/sources
 ## Licence
 
 Code and documentation: [MIT](LICENSE). The OpenStreetMap-derived file `data/osm/roofs.geojson` is under the
-ODbL; PVGIS-derived files keep the PVGIS and Copernicus attribution above.
+ODbL; PVGIS-derived files keep the PVGIS and Copernicus attribution above
+(see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
